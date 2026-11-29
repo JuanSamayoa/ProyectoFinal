@@ -1,14 +1,20 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #include "UserLogin.h"
 #include "HomeMenu.h"
 #include "Clients.h"
 #include "GlobalVariables.h"
 #include "Users.h"
 
-using namespace std;
 using namespace ProyectoFinal;
+using namespace System;
 
-
-int main() {
+[STAThread]
+int main(array<String^>^ args) {
 
     Application::EnableVisualStyles();
     Application::SetCompatibleTextRenderingDefault(false);

@@ -1,3 +1,4 @@
+/* Autor: Juan Enrique Samayoa Reyes - Carnet: 9390-23-2010 */
 #include "GlobalVariables.h"
 #include "Clients.h"
 #include "HomeMenu.h"
@@ -24,12 +25,12 @@ bool Clients::IsFileOpen(String^ filePath) {
 
 void Clients::LoadCustomerData(String^ filePath, DataGridView^ grid) {
     if (IsFileOpen(filePath)) {
-        MessageBox::Show("No se puede continuar, el archivo está abierto, ciérralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+        MessageBox::Show("No se puede continuar, el archivo esta abierto, cierralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
         return;
     }
 
     grid->Columns->Clear(); // Limpiamos las columnas antes de agregar nuevas
-    grid->Rows->Clear();    // Aseguramos que el DataGridView esté limpio antes de cargar nuevos datos
+    grid->Rows->Clear();    // Aseguramos que el DataGridView esta limpio antes de cargar nuevos datos
     array<String^>^ headerValues = nullptr; // Almacenar las cabeceras
 
     StreamReader^ reader = gcnew StreamReader(filePath);
@@ -38,12 +39,13 @@ void Clients::LoadCustomerData(String^ filePath, DataGridView^ grid) {
         bool isHeader = true;
 
         while ((line = reader->ReadLine()) != nullptr) {
-            // Variables para seguir el análisis del CSV
+            // Variables para seguir el ananalisis del CSV
             bool inQuotes = false;
             String^ currentValue = "";
-            ArrayList^ valuesList = gcnew ArrayList(); // ArrayList para almacenar los valores
+            array<String^>^ valuesList = gcnew array<String^>(16); // Arreglo manual para almacenar los valores
+            int valueCount = 0;
 
-            // Iterar sobre cada caracter de la línea
+            // Iterar sobre cada caracter de la linea
             for (int i = 0; i < line->Length; i++) {
                 Char currentChar = line[i];
 
@@ -52,22 +54,22 @@ void Clients::LoadCustomerData(String^ filePath, DataGridView^ grid) {
                     inQuotes = !inQuotes; // Cambiar el estado de las comillas
                 }
                 else if (currentChar == ',' && !inQuotes) {
-                    // Si encontramos una coma fuera de las comillas, agregamos el valor actual a la lista
-                    valuesList->Add(currentValue);
-                    currentValue = ""; // Reiniciamos el valor actual para el próximo campo
+                    // Si encontramos una coma fuera de las comillas, agregamos el valor actual al arreglo
+                    valuesList[valueCount++] = currentValue;
+                    currentValue = ""; // Reiniciamos el valor actual para el proximo campo
                 }
                 else {
                     currentValue += currentChar; // Agregar el caracter al valor actual
                 }
             }
 
-            // Añadir el último valor a la lista
-            valuesList->Add(currentValue);
+            // Anadir el ultimo valor al arreglo
+            valuesList[valueCount++] = currentValue;
 
-            // Convertir la lista de valores a un arreglo
-            array<String^>^ values = gcnew array<String^>(valuesList->Count);
-            for (int i = 0; i < valuesList->Count; i++) {
-                values[i] = safe_cast<String^>(valuesList[i]);
+            // Convertir el arreglo manual a un arreglo del tamano exacto
+            array<String^>^ values = gcnew array<String^>(valueCount);
+            for (int i = 0; i < valueCount; i++) {
+                values[i] = valuesList[i];
             }
 
             // Procesar los valores
@@ -82,31 +84,31 @@ void Clients::LoadCustomerData(String^ filePath, DataGridView^ grid) {
                 isHeader = false;
             }
             else {
-                // Validar y corregir los valores según las especificaciones
-                // 1. Validar el formato del código de cliente
+                // Validar y corregir los valores segun las especificaciones
+                // 1. Validar el formato del codigo de cliente
                 int codigoCliente;
                 if (Int32::TryParse(values[0], codigoCliente)) {
-                    // Código de cliente válido
+                    // Codigo de cliente valido
                 }
                 else {
-                    MessageBox::Show("Error: El código de cliente debe ser un número válido.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
-                    continue; // Pasar a la siguiente línea
+                    MessageBox::Show("Error: El codigo de cliente debe ser un numero valido.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+                    continue; // Pasar a la siguiente linea
                 }
 
                 // 2. No necesitamos corregir el formato del nombre
 
-                // 3. No necesitamos corregir el formato de la dirección
+                // 3. No necesitamos corregir el formato de la direccion
 
-                // 4. Validar y corregir el número de teléfono
+                // 4. Validar y corregir el numero de telefono
                 if (values[3]->Length > 8) {
-                    // El número de teléfono tiene más de 8 dígitos, corregir
-                    values[3] = values[3]->Substring(0, 8); // Tomar los primeros 8 dígitos
+                    // El numero de telefono tiene mas de 8 digitos, corregir
+                    values[3] = values[3]->Substring(0, 8); // Tomar los primeros 8 digitos
                 }
 
-                // 5. Validar el formato del correo electrónico
+                // 5. Validar el formato del correo electronico
                 if (!values[4]->Contains("@") || !values[4]->Contains(".")) {
-                    MessageBox::Show("Error: El formato del correo electrónico es inválido.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
-                    continue; // Pasar a la siguiente línea
+                    MessageBox::Show("Error: El formato del correo electronico es invalido.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+                    continue; // Pasar a la siguiente linea
                 }
 
                 // Agregar los datos como nuevas filas al DataGridView
@@ -123,10 +125,10 @@ void Clients::LoadCustomerData(String^ filePath, DataGridView^ grid) {
     }
 }
 
-// Métodos SaveCsvData y ModifyCsvData sin cambios
+// Metodos SaveCsvData y ModifyCsvData sin cambios
 void Clients::SaveCustomerData(String^ filePath, DataGridView^ grid) {
     if (IsFileOpen(filePath)) {
-        MessageBox::Show("No se puede continuar, el archivo está abierto, ciérralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+        MessageBox::Show("No se puede continuar, el archivo esta abierto, cierralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
         return;
     }
 
@@ -135,7 +137,7 @@ void Clients::SaveCustomerData(String^ filePath, DataGridView^ grid) {
         // Siempre escribir las cabeceras
         for (int i = 0; i < grid->ColumnCount; i++) {
             if (i == 1 || i == 2) {
-                // Si es la columna de nombre o dirección, escribir la cabecera como string
+                // Si es la columna de nombre o direccion, escribir la cabecera como string
                 writer->Write("\"" + grid->Columns[i]->HeaderText + "\"");
             }
             else {
@@ -154,7 +156,7 @@ void Clients::SaveCustomerData(String^ filePath, DataGridView^ grid) {
                 if (value != nullptr) {
                     String^ strValue = value->ToString();
                     if (j == 1 || j == 2) {
-                        // Si es la columna de nombre o dirección, escribir el valor como string
+                        // Si es la columna de nombre o direccion, escribir el valor como string
                         writer->Write("\"" + strValue + "\"");
                     }
                     else {
@@ -162,7 +164,7 @@ void Clients::SaveCustomerData(String^ filePath, DataGridView^ grid) {
                     }
                 }
                 else {
-                    // Si el valor es nulo, escribir una cadena vacía entre comillas dobles
+                    // Si el valor es nulo, escribir una cadena vacia entre comillas dobles
                     writer->Write("\"\"");
                 }
                 if (j < grid->ColumnCount - 1) {

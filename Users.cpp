@@ -1,5 +1,12 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #include "Users.h"
 #include "HomeMenu.h"
+#include "FileManager.h"
 #include "GlobalVariables.h"
 #include <fstream>
 #include <string>
@@ -26,12 +33,12 @@ namespace ProyectoFinal {
     //Metodo para cargar la informacion de usuarios contenida en el archivo csv
     void Users::LoadUsersData(String^ filePath, DataGridView^ grid) {
         if (IsFileOpen(filePath)) {
-            MessageBox::Show("No se puede continuar, el archivo está abierto, ciérralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+            MessageBox::Show("No se puede continuar, el archivo esta abierto, cierralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
             return;
         }
 
         grid->Columns->Clear(); // Limpiamos las columnas antes de agregar nuevas
-        grid->Rows->Clear();    // Aseguramos que el DataGridView esté limpio antes de cargar nuevos datos
+        grid->Rows->Clear();    // Aseguramos que el DataGridView este limpio antes de cargar nuevos datos
         array<String^>^ headerValues = nullptr; // Almacenar las cabeceras
 
         StreamReader^ reader = gcnew StreamReader(filePath);
@@ -40,12 +47,13 @@ namespace ProyectoFinal {
             bool isHeader = true;
 
             while ((line = reader->ReadLine()) != nullptr) {
-                // Variables para seguir el análisis del CSV
+                // Variables para seguir el analisis del CSV
                 bool inQuotes = false;
                 String^ currentValue = "";
-                ArrayList^ valuesList = gcnew ArrayList(); // ArrayList para almacenar los valores
+                array<String^>^ valuesList = gcnew array<String^>(16); // Arreglo manual para almacenar los valores
+                int valueCount = 0;
 
-                // Iterar sobre cada caracter de la línea
+                // Iterar sobre cada caracter de la linea
                 for (int i = 0; i < line->Length; i++) {
                     Char currentChar = line[i];
 
@@ -55,20 +63,21 @@ namespace ProyectoFinal {
                     }
                     else if (currentChar == ',' && !inQuotes) {
                         // Si encontramos una coma fuera de las comillas, agregamos el valor actual a la lista
-                        valuesList->Add(currentValue);
-                        currentValue = ""; // Reiniciamos el valor actual para el próximo campo
+                        valuesList[valueCount++] = currentValue;
+                        currentValue = ""; // Reiniciamos el valor actual para el proximo campo
                     }
                     else {
                         currentValue += currentChar; // Agregar el caracter al valor actual
                     }
                 }
 
-                // Agregar el último valor a la lista
-                valuesList->Add(currentValue);
+                // Agregar el ultimo valor a la lista
+                valuesList[valueCount++] = currentValue;
 
-                // Si es la primera línea, es la cabecera
+                // Si es la primera linea, es la cabecera
                 if (isHeader) {
-                    headerValues = safe_cast<array<String^>^>(valuesList->ToArray(String::typeid));
+                    headerValues = gcnew array<String^>(valueCount);
+                    for (int i = 0; i < valueCount; i++) headerValues[i] = valuesList[i];
                     for (int i = 0; i < headerValues->Length; i++) {
                         grid->Columns->Add(headerValues[i], headerValues[i]);
                     }
@@ -76,9 +85,10 @@ namespace ProyectoFinal {
                 }
                 else {
                     // Si no es la cabecera, es un registro
-                    array<String^>^ rowValues = safe_cast<array<String^>^>(valuesList->ToArray(String::typeid));
+                    array<String^>^ rowValues = gcnew array<String^>(valueCount);
+                    for (int i = 0; i < valueCount; i++) rowValues[i] = valuesList[i];
 
-                    // Convertir el tipo de usuario a mayúscula inicial si es necesario
+                    // Convertir el tipo de usuario a mayuscula inicial si es necesario
                     if (rowValues[2]->ToLower() == "administrador" || rowValues[2]->ToLower() == "operador") {
                         rowValues[2] = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(rowValues[2]->ToLower());
                     }
@@ -95,7 +105,7 @@ namespace ProyectoFinal {
     //Metodo para guardar la informacion de los usuarios que se encuentra activa en el datagridview
     void Users::SaveUsersData(String^ filePath, DataGridView^ grid) {
         if (IsFileOpen(filePath)) {
-            MessageBox::Show("No se puede continuar, el archivo está abierto, ciérralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+            MessageBox::Show("No se puede continuar, el archivo esta abierto, cierralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
             return;
         }
 
@@ -115,8 +125,8 @@ namespace ProyectoFinal {
             for (int i = 0; i < grid->Rows->Count - 1; i++) { // Iterar solo hasta grid->Rows->Count - 1
                 for (int j = 0; j < grid->Columns->Count; j++) {
                     String^ value = Convert::ToString(grid->Rows[i]->Cells[j]->Value);
-                    if (j == grid->Columns->Count - 1 && grid->Columns[j]->HeaderText == "Dirección") {
-                        // Si es la columna de dirección, agregar comillas
+                    if (j == grid->Columns->Count - 1 && grid->Columns[j]->HeaderText == "Direccion") {
+                        // Si es la columna de direccion, agregar comillas
                         writer->Write("\"" + value + "\"");
                     }
                     else {
@@ -155,14 +165,14 @@ namespace ProyectoFinal {
 
 			// Actualizar los valores de la fila seleccionada en el DataGridView
 			selectedRow->Cells["Usuario"]->Value = username;
-			selectedRow->Cells["Contraseña"]->Value = password;
+			selectedRow->Cells["Contrasena"]->Value = password;
 			selectedRow->Cells["Tipo"]->Value = userType;
 			selectedRow->Cells["Nombre"]->Value = name;
 			selectedRow->Cells["Apellido"]->Value = surname;
 			selectedRow->Cells["CUI/Pasaporte"]->Value = document;
-			selectedRow->Cells["Teléfono"]->Value = phone;
-			selectedRow->Cells["CorreoElectrónico"]->Value = email;
-			selectedRow->Cells["Dirección"]->Value = address;
+			selectedRow->Cells["Telefono"]->Value = phone;
+			selectedRow->Cells["CorreoElectronico"]->Value = email;
+			selectedRow->Cells["Direccion"]->Value = address;
 		}
 		else {
 			MessageBox::Show("Por favor, selecciona una fila para modificar.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
@@ -174,8 +184,12 @@ namespace ProyectoFinal {
             // Leer todo el contenido del archivo CSV
             array<String^>^ lines = System::IO::File::ReadAllLines(csvFilePath);
 
-            // Escribir el contenido en el archivo binario
-            System::IO::File::WriteAllLines(binFilePath, lines);
+            // Cifrar cada linea antes de escribir el archivo binario
+            array<String^>^ encrypted = gcnew array<String^>(lines->Length);
+            for (int i = 0; i < lines->Length; i++) encrypted[i] = FileManager::Encrypt(lines[i]);
+
+            // Escribir el contenido cifrado en el archivo binario
+            System::IO::File::WriteAllLines(binFilePath, encrypted);
         }
         catch (System::Exception^ ex) {
             System::Windows::Forms::MessageBox::Show("Error al copiar el archivo: " + ex->Message, "Error", System::Windows::Forms::MessageBoxButtons::OK, System::Windows::Forms::MessageBoxIcon::Error);
@@ -187,8 +201,12 @@ namespace ProyectoFinal {
             // Leer todo el contenido del archivo CSV
             array<String^>^ lines = System::IO::File::ReadAllLines(csvFilePath);
 
-            // Escribir el contenido en el archivo binario
-            System::IO::File::WriteAllLines(binFilePath, lines);
+            // Cifrar cada linea antes de escribir el archivo binario
+            array<String^>^ encrypted = gcnew array<String^>(lines->Length);
+            for (int i = 0; i < lines->Length; i++) encrypted[i] = FileManager::Encrypt(lines[i]);
+
+            // Escribir el contenido cifrado en el archivo binario
+            System::IO::File::WriteAllLines(binFilePath, encrypted);
         }
         catch (System::Exception^ ex) {
             System::Windows::Forms::MessageBox::Show("Error al actualizar el archivo binario: " + ex->Message, "Error", System::Windows::Forms::MessageBoxButtons::OK, System::Windows::Forms::MessageBoxIcon::Error);

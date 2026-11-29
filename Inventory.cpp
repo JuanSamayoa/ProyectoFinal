@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #include "Inventory.h"
 #include "GlobalVariables.h"
 #include "HomeMenu.h"
@@ -23,12 +29,12 @@ namespace ProyectoFinal {
 
     void Inventory::LoadInventoryData(String^ filePath, DataGridView^ grid) {
         if (IsFileOpen(filePath)) {
-            MessageBox::Show("No se puede continuar, el archivo está abierto, ciérralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+            MessageBox::Show("No se puede continuar, el archivo esta abierto, cierralo e intenta de nuevo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
             return;
         }
 
         grid->Columns->Clear(); // Limpiamos las columnas antes de agregar nuevas
-        grid->Rows->Clear();    // Aseguramos que el DataGridView esté limpio antes de cargar nuevos datos
+        grid->Rows->Clear();    // Aseguramos que el DataGridView este limpio antes de cargar nuevos datos
         array<String^>^ headerValues = nullptr; // Almacenar las cabeceras
 
         StreamReader^ reader = gcnew StreamReader(filePath);
@@ -37,12 +43,13 @@ namespace ProyectoFinal {
             bool isHeader = true;
 
             while ((line = reader->ReadLine()) != nullptr) {
-                // Variables para seguir el análisis del CSV
+                // Variables para seguir el analisis del CSV
                 bool inQuotes = false;
                 String^ currentValue = "";
-                ArrayList^ valuesList = gcnew ArrayList(); // ArrayList para almacenar los valores
+                array<String^>^ valuesList = gcnew array<String^>(16); // Arreglo manual para almacenar los valores
+                int valueCount = 0;
 
-                // Iterar sobre cada caracter de la línea
+                // Iterar sobre cada caracter de la linea
                 for (int i = 0; i < line->Length; i++) {
                     Char currentChar = line[i];
 
@@ -52,21 +59,22 @@ namespace ProyectoFinal {
                     }
                     else if (currentChar == ',' && !inQuotes) {
                         // Si encontramos una coma fuera de las comillas, agregamos el valor actual a la lista
-                        valuesList->Add(currentValue);
-                        currentValue = ""; // Reiniciamos el valor actual para el próximo campo
+                        valuesList[valueCount++] = currentValue;
+                        currentValue = ""; // Reiniciamos el valor actual para el proximo campo
                     }
                     else {
                         currentValue += currentChar; // Agregar el caracter al valor actual
                     }
                 }
 
-                // Añadir el último valor a la lista
-                valuesList->Add(currentValue);
+                // Anadir el ultimo valor al arreglo
+                valuesList[valueCount++] = currentValue;
 
                 // Procesar los valores
                 if (isHeader) {
                     // Guardar las cabeceras
-                    headerValues = safe_cast<array<String^>^>(valuesList->ToArray(String::typeid));
+                    headerValues = gcnew array<String^>(valueCount);
+                    for (int i = 0; i < valueCount; i++) headerValues[i] = valuesList[i];
                     // Configurar las columnas si es el encabezado, solo la primera vez
                     for (int i = 0; i < headerValues->Length; i++) {
                         grid->Columns->Add(headerValues[i], headerValues[i]);
@@ -75,7 +83,8 @@ namespace ProyectoFinal {
                 }
                 else {
                     // Convertir la lista de valores a un arreglo
-                    array<String^>^ values = safe_cast<array<String^>^>(valuesList->ToArray(String::typeid));
+                    array<String^>^ values = gcnew array<String^>(valueCount);
+                    for (int i = 0; i < valueCount; i++) values[i] = valuesList[i];
                     // Agregar los datos como nuevas filas al DataGridView
                     grid->Rows->Add(values);
                     inventoryIndex = grid->Rows->Count - 1;
@@ -150,11 +159,11 @@ namespace ProyectoFinal {
             String^ productQuantity = productQuantityText->Text;
 
             // Actualizar los valores de la fila seleccionada en el DataGridView
-            selectedRow->Cells["CódigoProducto"]->Value = productCode;
+            selectedRow->Cells["CodigoProducto"]->Value = productCode;
             selectedRow->Cells["Nombre"]->Value = productName;
-            selectedRow->Cells["Categoría"]->Value = productCategory;
+            selectedRow->Cells["Categoria"]->Value = productCategory;
             selectedRow->Cells["Marca"]->Value = productLine; // Suponiendo que "Marca" se refiere a "productLineText"
-            selectedRow->Cells["Descripción"]->Value = productDescription;
+            selectedRow->Cells["Descripcion"]->Value = productDescription;
             selectedRow->Cells["PrecioUnitario"]->Value = unitPrice;
             selectedRow->Cells["CantidadStock"]->Value = productQuantity;
         }

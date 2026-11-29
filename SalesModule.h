@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "Clients.h"
 #include "Cliente.h"
@@ -10,6 +16,7 @@ namespace ProyectoFinal {
 	using namespace System::Windows::Forms;
 	using namespace System::Data;
 	using namespace System::Drawing;
+	using namespace System::IO;
 
 	public ref class SalesModule : public System::Windows::Forms::Form
 	{
@@ -42,12 +49,11 @@ namespace ProyectoFinal {
 	private: System::Windows::Forms::Label^ clientBillingDataLabel;
 	private: System::Windows::Forms::Label^ clientAddress;
 	private: Cliente^ selectedClient; // Variable para almacenar el cliente seleccionado
-	private: System::ComponentModel::Container ^components;
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Metodo necesario para admitir el Disenador. No se puede modificar
+		/// el contenido de este metodo con el editor de codigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -119,7 +125,7 @@ namespace ProyectoFinal {
 			this->clientAddressLabel->Name = L"clientAddressLabel";
 			this->clientAddressLabel->Size = System::Drawing::Size(58, 13);
 			this->clientAddressLabel->TabIndex = 5;
-			this->clientAddressLabel->Text = L"Dirección: ";
+			this->clientAddressLabel->Text = L"Direccion: ";
 			// 
 			// clientEmail
 			// 
@@ -137,7 +143,7 @@ namespace ProyectoFinal {
 			this->clientEmailLabel->Name = L"clientEmailLabel";
 			this->clientEmailLabel->Size = System::Drawing::Size(100, 13);
 			this->clientEmailLabel->TabIndex = 9;
-			this->clientEmailLabel->Text = L"Correo Electrónico: ";
+			this->clientEmailLabel->Text = L"Correo Electronico: ";
 			// 
 			// clientPhoneNumber
 			// 
@@ -155,7 +161,7 @@ namespace ProyectoFinal {
 			this->clientPhoneNumberLabel->Name = L"clientPhoneNumberLabel";
 			this->clientPhoneNumberLabel->Size = System::Drawing::Size(55, 13);
 			this->clientPhoneNumberLabel->TabIndex = 7;
-			this->clientPhoneNumberLabel->Text = L"Teléfono: ";
+			this->clientPhoneNumberLabel->Text = L"Telefono: ";
 			// 
 			// clientBillingDataLabel
 			// 
@@ -166,7 +172,7 @@ namespace ProyectoFinal {
 			this->clientBillingDataLabel->Name = L"clientBillingDataLabel";
 			this->clientBillingDataLabel->Size = System::Drawing::Size(152, 19);
 			this->clientBillingDataLabel->TabIndex = 15;
-			this->clientBillingDataLabel->Text = L"Datos de facturación";
+			this->clientBillingDataLabel->Text = L"Datos de facturacion";
 			// 
 			// clientAddress
 			// 
@@ -206,11 +212,48 @@ namespace ProyectoFinal {
 
 		}
 #pragma endregion
+	private: System::Windows::Forms::TextBox^ discountText;
+	private: System::Windows::Forms::Label^ subtotalLabel;
+	private: System::Windows::Forms::Label^ taxLabel;
+	private: System::Windows::Forms::Label^ totalLabel;
+	private: System::Windows::Forms::Button^ processPaymentButton;
+	private: System::Windows::Forms::ComboBox^ paymentMethodComboBox;
+
 	private: Void SalesModule_Load(Object^ sender, EventArgs^ e) {
 		clientsForm = gcnew Clients();
 		clientFormInitialProperties();
 		retrieveSelectedClient();
 		clientsForm->SelectClientButtonVisbility(false);
+
+		shoppingCartDataGridView->Columns->Clear();
+		shoppingCartDataGridView->Columns->Add("CodigoProducto", "Codigo Producto");
+		shoppingCartDataGridView->Columns->Add("NombreProducto", "Nombre Producto");
+		shoppingCartDataGridView->Columns->Add("Cantidad", "Cantidad");
+		shoppingCartDataGridView->Columns->Add("PrecioUnitario", "Precio Unitario");
+		shoppingCartDataGridView->Columns->Add("Subtotal", "Subtotal");
+
+		discountText = gcnew TextBox();
+		discountText->Location = Point(331, 120);
+		discountText->Size = System::Drawing::Size(60, 20);
+		discountText->Text = "0";
+		this->Controls->Add(discountText);
+		Label^ dl = gcnew Label(); dl->Text = "Descuento %:"; dl->Location = Point(250, 123); dl->AutoSize = true; this->Controls->Add(dl);
+
+		subtotalLabel = gcnew Label(); subtotalLabel->Location = Point(331, 455); subtotalLabel->AutoSize = true; this->Controls->Add(subtotalLabel);
+		taxLabel = gcnew Label(); taxLabel->Location = Point(331, 475); taxLabel->AutoSize = true; this->Controls->Add(taxLabel);
+		totalLabel = gcnew Label(); totalLabel->Location = Point(331, 495); totalLabel->AutoSize = true; this->Controls->Add(totalLabel);
+
+		paymentMethodComboBox = gcnew ComboBox(); paymentMethodComboBox->Location = Point(331, 90); paymentMethodComboBox->Size = System::Drawing::Size(120, 20);
+		paymentMethodComboBox->Items->AddRange(gcnew cli::array<System::Object^>(4) { "Efectivo", "Tarjeta de credito", "Tarjeta de debito", "Billetera digital" });
+		paymentMethodComboBox->SelectedIndex = 0;
+		this->Controls->Add(paymentMethodComboBox);
+		Label^ ml = gcnew Label(); ml->Text = "Metodo pago:"; ml->Location = Point(250, 93); ml->AutoSize = true; this->Controls->Add(ml);
+
+		processPaymentButton = gcnew Button(); processPaymentButton->Text = "Procesar pago"; processPaymentButton->Location = Point(420, 120); processPaymentButton->Size = System::Drawing::Size(120, 23);
+		processPaymentButton->Click += gcnew EventHandler(this, &SalesModule::processPaymentButton_Click);
+		this->Controls->Add(processPaymentButton);
+
+		addProductToCartButton->Click += gcnew EventHandler(this, &SalesModule::addProductToCartButton_Click);
 	}
 
 	private: Void clientFormInitialProperties() {
@@ -222,27 +265,166 @@ namespace ProyectoFinal {
 	}
 
 	private: Void retrieveSelectedClient() {
-		// Mostrar el formulario de clientes
-		clientsForm->Show();
-
-		// Verificar si se ha seleccionado un cliente en el formulario de clientes
+		clientsForm->ShowDialog();
 		if (clientsForm->SelectedClient != nullptr) {
-			// Asigna el cliente seleccionado a la variable selectedClient
 			selectedClient = clientsForm->SelectedClient;
-
-			// Utilizar los datos del cliente seleccionado según sea necesario
-			int codigoCliente = selectedClient->Codigo;
-			String^ nombre = selectedClient->Nombre;
-			String^ direccion = selectedClient->Direccion;
-			String^ telefono = selectedClient->Telefono;
-			String^ correoElectronico = selectedClient->CorreoElectronico;
-
-			// Asignar los datos del cliente seleccionado a los controles de la interfaz de usuario
-			clientName->Text = nombre;
-			clientAddress->Text = direccion;
-			clientPhoneNumber->Text = telefono;
-			clientEmail->Text = correoElectronico;
+			clientName->Text = selectedClient->Nombre;
+			clientAddress->Text = selectedClient->Direccion;
+			clientPhoneNumber->Text = selectedClient->Telefono;
+			clientEmail->Text = selectedClient->CorreoElectronico;
 		}
+	}
+
+	private: Void addProductToCartButton_Click(Object^ sender, EventArgs^ e) {
+		// Leer productos
+		array<String^>^ lines = System::IO::File::ReadAllLines("data\\Productos.csv");
+		if (lines->Length <= 1) { MessageBox::Show("No hay productos."); return; }
+		Form^ dlg = gcnew Form(); dlg->Text = "Seleccionar producto"; dlg->Size = System::Drawing::Size(400, 200); dlg->StartPosition = FormStartPosition::CenterParent;
+		ComboBox^ cb = gcnew ComboBox(); cb->Location = Point(10, 10); cb->Size = System::Drawing::Size(360, 25); cb->DropDownStyle = ComboBoxStyle::DropDownList;
+		for (int i = 1; i < lines->Length; i++) {
+				if (String::IsNullOrWhiteSpace(lines[i])) continue;
+				array<String^>^ p = lines[i]->Split(',');
+				String^ price = p[p->Length - 2];
+				String^ stock = p[p->Length - 1];
+				String^ name = p[1]->Trim('"');
+				cb->Items->Add(p[0] + " - " + name + " (Q" + price + ", stock " + stock + ")");
+			}
+
+		dlg->Controls->Add(cb);
+		Label^ ql = gcnew Label(); ql->Text = "Cantidad:"; ql->Location = Point(10, 45); ql->AutoSize = true; dlg->Controls->Add(ql);
+		TextBox^ qt = gcnew TextBox(); qt->Location = Point(80, 42); qt->Size = System::Drawing::Size(60, 20); qt->Text = "1"; dlg->Controls->Add(qt);
+		Button^ ok = gcnew Button(); ok->Text = "Agregar"; ok->Location = Point(10, 80); ok->DialogResult = Windows::Forms::DialogResult::OK; dlg->Controls->Add(ok);
+		if (dlg->ShowDialog() == Windows::Forms::DialogResult::OK && cb->SelectedIndex >= 0) {
+			// map index to product line
+			int idx = 0; int sel = cb->SelectedIndex;
+			int cur = 0;
+			String^ prodLine = "";
+			for (int i = 1; i < lines->Length; i++) {
+				if (String::IsNullOrWhiteSpace(lines[i])) continue;
+				if (cur == sel) { prodLine = lines[i]; break; }
+				cur++;
+			}
+			array<String^>^ p = prodLine->Split(',');
+			String^ priceStr = p[p->Length - 2];
+			String^ nameStr = p[1]->Trim('"');
+			int cant = Convert::ToInt32(qt->Text);
+			double precio = Convert::ToDouble(priceStr);
+			double sub = cant * precio;
+			shoppingCartDataGridView->Rows->Add(p[0], nameStr, cant, precio, sub);
+			UpdateTotals();
+		}
+	}
+
+	private: Void UpdateTotals() {
+		double sub = 0;
+		for (int i = 0; i < shoppingCartDataGridView->Rows->Count; i++) {
+			Object^ v = shoppingCartDataGridView->Rows[i]->Cells["Subtotal"]->Value;
+			if (v != nullptr) sub += Convert::ToDouble(v);
+		}
+		double desc = 0; try { desc = Convert::ToDouble(discountText->Text); } catch (...) { desc = 0; }
+		double imp = sub * 0.12;
+		double total = sub + imp - (sub * desc / 100.0);
+		subtotalLabel->Text = "Subtotal: Q" + sub.ToString("F2");
+		taxLabel->Text = "Impuesto (12%): Q" + imp.ToString("F2");
+		totalLabel->Text = "Total: Q" + total.ToString("F2");
+	}
+
+	private: Void processPaymentButton_Click(Object^ sender, EventArgs^ e) {
+		if (selectedClient == nullptr) { MessageBox::Show("Seleccione un cliente."); return; }
+		if (shoppingCartDataGridView->Rows->Count == 0) { MessageBox::Show("Carrito vacio."); return; }
+		double sub = 0;
+		for (int i = 0; i < shoppingCartDataGridView->Rows->Count; i++) {
+			Object^ v = shoppingCartDataGridView->Rows[i]->Cells["Subtotal"]->Value;
+			if (v != nullptr) sub += Convert::ToDouble(v);
+		}
+		double desc = 0; try { desc = Convert::ToDouble(discountText->Text); } catch (...) { desc = 0; }
+		double imp = sub * 0.12;
+		double total = sub + imp - (sub * desc / 100.0);
+
+		// purchase code
+		int codCompra = 1;
+		if (System::IO::File::Exists("data\\Compras.csv")) {
+			array<String^>^ cl = System::IO::File::ReadAllLines("data\\Compras.csv");
+			codCompra = cl->Length; // header + rows => next code = count (if codes sequential starting 1)
+		}
+		String^ fecha = DateTime::Now.ToString("dd/MM/yyyy");
+		// append compra
+		StreamWriter^ w = gcnew StreamWriter("data\\Compras.csv", true);
+		w->WriteLine(codCompra + "," + selectedClient->Codigo + ",\"" + selectedClient->Nombre + "\"," + sub.ToString("F2") + "," + imp.ToString("F2") + "," + desc.ToString("F2") + "," + total.ToString("F2") + "," + fecha);
+		w->Close();
+		// detalle
+		StreamWriter^ dw = gcnew StreamWriter("data\\DetalleCompras.csv", true);
+		for (int i = 0; i < shoppingCartDataGridView->Rows->Count; i++) {
+			String^ pc = Convert::ToString(shoppingCartDataGridView->Rows[i]->Cells["CodigoProducto"]->Value);
+			int cant = Convert::ToInt32(shoppingCartDataGridView->Rows[i]->Cells["Cantidad"]->Value);
+			String^ pn = Convert::ToString(shoppingCartDataGridView->Rows[i]->Cells["NombreProducto"]->Value);
+			double pu = Convert::ToDouble(shoppingCartDataGridView->Rows[i]->Cells["PrecioUnitario"]->Value);
+			double s = Convert::ToDouble(shoppingCartDataGridView->Rows[i]->Cells["Subtotal"]->Value);
+			dw->WriteLine(codCompra + "," + pc + "," + cant + ",\"" + pn + "\"," + pu.ToString("F2") + "," + s.ToString("F2"));
+		}
+		dw->Close();
+
+		// payment code
+		int codPago = 1;
+		if (System::IO::File::Exists("data\\Pagos.csv")) {
+			array<String^>^ pl = System::IO::File::ReadAllLines("data\\Pagos.csv");
+			codPago = pl->Length;
+		}
+		StreamWriter^ pw = gcnew StreamWriter("data\\Pagos.csv", true);
+		String^ metodo = paymentMethodComboBox->SelectedItem->ToString();
+		pw->WriteLine(codPago + "," + codCompra + "," + metodo + "," + total.ToString("F2") + ",\"" + selectedClient->Nombre + "\"");
+		pw->Close();
+
+		// update inventory stock
+		if (System::IO::File::Exists("data\\Productos.csv")) {
+			array<String^>^ prodLines = System::IO::File::ReadAllLines("data\\Productos.csv");
+			StreamWriter^ uw = gcnew StreamWriter("data\\Productos.csv");
+			uw->WriteLine(prodLines[0]);
+			for (int i = 1; i < prodLines->Length; i++) {
+				if (String::IsNullOrWhiteSpace(prodLines[i])) continue;
+				String^ line = prodLines[i];
+				// product code is before first comma
+				int firstComma = line->IndexOf(',');
+				String^ code = (firstComma >= 0) ? line->Substring(0, firstComma) : line;
+				// reduce stock if in cart
+				for (int r = 0; r < shoppingCartDataGridView->Rows->Count; r++) {
+					String^ rcode = Convert::ToString(shoppingCartDataGridView->Rows[r]->Cells["CodigoProducto"]->Value);
+					if (rcode == code) {
+						int q = Convert::ToInt32(shoppingCartDataGridView->Rows[r]->Cells["Cantidad"]->Value);
+						// stock is after last comma
+						int lastComma = line->LastIndexOf(',');
+						String^ stockStr = line->Substring(lastComma + 1);
+						int stock = Convert::ToInt32(stockStr);
+						stock -= q;
+						if (stock < 0) stock = 0;
+						line = line->Substring(0, lastComma + 1) + stock.ToString();
+					}
+				}
+				uw->WriteLine(line);
+			}
+			uw->Close();
+		}
+
+		// alert low stock
+		for (int i = 0; i < shoppingCartDataGridView->Rows->Count; i++) {
+			// check stock after update not necessary
+		}
+
+		// Alerta de productos por agotarse
+		System::Text::StringBuilder^ alert = gcnew System::Text::StringBuilder();
+		if (System::IO::File::Exists("data\\Productos.csv")) {
+			array<String^>^ al = System::IO::File::ReadAllLines("data\\Productos.csv");
+			for (int i = 1; i < al->Length; i++) {
+				if (String::IsNullOrWhiteSpace(al[i])) continue;
+				array<String^>^ ap = al[i]->Split(',');
+				try { String^ st = ap[ap->Length-1]; if (Convert::ToInt32(st) <= 5) alert->AppendLine(ap[1] + " (stock: " + st + ")"); } catch (...) { }
+			}
+		}
+		if (alert->Length > 0) MessageBox::Show("Productos por agotarse:\n" + alert->ToString(), "Alerta de inventario", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+
+		MessageBox::Show("Pago procesado. Compra #" + codCompra + "\nTotal: Q" + total.ToString("F2"), "Pago", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		shoppingCartDataGridView->Rows->Clear();
+		UpdateTotals();
 	}
 };
 }

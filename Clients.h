@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "GlobalVariables.h"
 #include "Cliente.h"
@@ -70,8 +76,8 @@ namespace ProyectoFinal {
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Metodo necesario para admitir el DiseaNador. No se puede modificar
+		/// el contenido de este mmetodo con el editor de codigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -119,7 +125,7 @@ namespace ProyectoFinal {
 			this->groupBox1->Size = System::Drawing::Size(340, 242);
 			this->groupBox1->TabIndex = 0;
 			this->groupBox1->TabStop = false;
-			this->groupBox1->Text = L"Informacion del cliente";
+			this->groupBox1->Text = L"InformaciaIn del cliente";
 			// 
 			// clearButton
 			// 
@@ -138,7 +144,7 @@ namespace ProyectoFinal {
 			this->clientCodeLabel->Name = L"clientCodeLabel";
 			this->clientCodeLabel->Size = System::Drawing::Size(92, 13);
 			this->clientCodeLabel->TabIndex = 11;
-			this->clientCodeLabel->Text = L"Codigo de cliente:";
+			this->clientCodeLabel->Text = L"CaIdigo de cliente:";
 			// 
 			// clientCodeText
 			// 
@@ -188,7 +194,7 @@ namespace ProyectoFinal {
 			this->clientEmailLabel->Name = L"clientEmailLabel";
 			this->clientEmailLabel->Size = System::Drawing::Size(96, 13);
 			this->clientEmailLabel->TabIndex = 4;
-			this->clientEmailLabel->Text = L"Correo electrónico:";
+			this->clientEmailLabel->Text = L"Correo electronico:";
 			// 
 			// clientPhoneLabel
 			// 
@@ -197,7 +203,7 @@ namespace ProyectoFinal {
 			this->clientPhoneLabel->Name = L"clientPhoneLabel";
 			this->clientPhoneLabel->Size = System::Drawing::Size(72, 13);
 			this->clientPhoneLabel->TabIndex = 3;
-			this->clientPhoneLabel->Text = L"No. Telefono:";
+			this->clientPhoneLabel->Text = L"No. Telaofono:";
 			// 
 			// clientAddressLabel
 			// 
@@ -206,7 +212,7 @@ namespace ProyectoFinal {
 			this->clientAddressLabel->Name = L"clientAddressLabel";
 			this->clientAddressLabel->Size = System::Drawing::Size(55, 13);
 			this->clientAddressLabel->TabIndex = 2;
-			this->clientAddressLabel->Text = L"Dirección:";
+			this->clientAddressLabel->Text = L"Direccion:";
 			// 
 			// clientFullNameLabel
 			// 
@@ -278,8 +284,12 @@ namespace ProyectoFinal {
 			this->clientsDataGridView->Location = System::Drawing::Point(358, 50);
 			this->clientsDataGridView->Name = L"clientsDataGridView";
 			this->clientsDataGridView->ReadOnly = true;
+			this->clientsDataGridView->MultiSelect = false;
+			this->clientsDataGridView->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
 			this->clientsDataGridView->Size = System::Drawing::Size(616, 355);
 			this->clientsDataGridView->TabIndex = 2;
+			this->clientsDataGridView->SelectionChanged += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
+			this->clientsDataGridView->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &Clients::clientsDataGridView_CellClick);
 			this->clientsDataGridView->DoubleClick += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
 			// 
 			// saveReminderLabel
@@ -317,7 +327,7 @@ namespace ProyectoFinal {
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->Name = L"Clients";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
-			this->Text = L"Módulo de clientes";
+			this->Text = L"Modulo de clientes";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &Clients::Clients_Load);
 			this->groupBox1->ResumeLayout(false);
@@ -351,7 +361,7 @@ namespace ProyectoFinal {
 			if (selectedRow != nullptr && selectedRow->Cells[0]->Value != nullptr) {
 				// Evitar la fila temporal (*)
 				if (selectedRow->Cells[0]->Value->ToString() != "*") {
-					// Cargar la información del cliente en los campos de texto
+					// Cargar la informacion del cliente en los campos de texto
 					clientCodeText->Text = selectedRow->Cells[0]->Value->ToString();
 					clientNameText->Text = selectedRow->Cells[1]->Value->ToString();
 					clientAddressText->Text = selectedRow->Cells[2]->Value->ToString();
@@ -361,7 +371,7 @@ namespace ProyectoFinal {
 			}
 			else {
 				// Mostrar un mensaje de advertencia si la fila seleccionada o su valor es nulo
-				MessageBox::Show("Error: La fila seleccionada no contiene datos válidos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Error: La fila seleccionada no contiene datos validos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 		}
 	}
@@ -380,25 +390,25 @@ namespace ProyectoFinal {
 			return;
 		}
 
-		// Validación del formato de correo electrónico
+		// ValidaciaIn del formato de correo electronico
 		if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
-			MessageBox::Show("El formato del correo electrónico no es válido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
-		// Validación del número de teléfono para que sean exactamente 8 dígitos
+		// ValidaciaIn del numero de telefono para que sean exactamente 8 digitos
 		if (!Regex::IsMatch(phone, "^\\d{8}$")) {
-			MessageBox::Show("El número de teléfono debe contener exactamente 8 dígitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("El numero de telefono debe contener exactamente 8 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
 		// Construimos la cadena de datos con el nuevo ID de cliente
 		String^ data = clientIndex + ",\"" + name + "\",\"" + address + "\",\"" + phone + "\",\"" + email + "\"\n";
 
-		// Agregamos la nueva línea al DataGridView
+		// Agregamos la nueva linea al DataGridView
 		clientsDataGridView->Rows->Add(clientIndex, name, address, phone, email);
 
-		// Limpiar los campos después de agregar el cliente
+		// Limpiar los campos despuaos de agregar el cliente
 		clientCodeText->Text = "";
 		clientNameText->Text = "";
 		clientAddressText->Text = "";
@@ -423,15 +433,15 @@ namespace ProyectoFinal {
 				return;
 			}
 
-			// Validación del formato de correo electrónico con expresión regular
+			// ValidaciaIn del formato de correo electronico con expresiaIn regular
 			if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
-				MessageBox::Show("El formato del correo electrónico no es válido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// Validación del número de teléfono para que sean exactamente 8 dígitos con expresion regular
+			// ValidaciaIn del numero de telefono para que sean exactamente 8 digitos con expresion regular
 			if (!Regex::IsMatch(phone, "^\\d{8}$")) {
-				MessageBox::Show("El número de teléfono debe contener exactamente 8 dígitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El numero de telefono debe contener exactamente 8 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
@@ -459,7 +469,7 @@ namespace ProyectoFinal {
 	}
 
 	private: Void saveChangesButton_Click(Object ^ sender, EventArgs ^ e) {
-		// Guardar los cambios en el archivo CSV utilizando el método existente
+		// Guardar los cambios en el archivo CSV utilizando el mmetodo existente
 		Clients^ clientsInstance = gcnew Clients();
 		clientsInstance->SaveCustomerData(filePath, clientsDataGridView);
 	}
@@ -469,11 +479,11 @@ namespace ProyectoFinal {
 		DataGridViewRow^ selectedRow = clientsDataGridView->Rows[e->RowIndex];
 
 		// Obtener los valores de la fila seleccionada
-		String^ codigoCliente = safe_cast<String^>(selectedRow->Cells["CódigoCliente"]->Value);
-		String^ nombre = safe_cast<String^>(selectedRow->Cells["Nombre"]->Value);
-		String^ direccion = safe_cast<String^>(selectedRow->Cells["Dirección"]->Value);
-		String^ numeroTelefono = safe_cast<String^>(selectedRow->Cells["NúmeroTeléfono"]->Value);
-		String^ correoElectronico = safe_cast<String^>(selectedRow->Cells["CorreoElectrónico"]->Value);
+		String^ codigoCliente = safe_cast<String^>(selectedRow->Cells[0]->Value);
+		String^ nombre = safe_cast<String^>(selectedRow->Cells[1]->Value);
+		String^ direccion = safe_cast<String^>(selectedRow->Cells[2]->Value);
+		String^ numeroTelefono = safe_cast<String^>(selectedRow->Cells[3]->Value);
+		String^ correoElectronico = safe_cast<String^>(selectedRow->Cells[4]->Value);
 
 		// Asignar los valores a los campos correspondientes
 		clientCodeText->Text = codigoCliente;
@@ -493,11 +503,11 @@ namespace ProyectoFinal {
 	private: System::Void selectClientButton_Click(System::Object^ sender, System::EventArgs^ e) {
 		if (clientsDataGridView->SelectedRows->Count > 0) {
 			DataGridViewRow^ selectedRow = clientsDataGridView->SelectedRows[0];
-			int codigoCliente = Convert::ToInt32(selectedRow->Cells["CódigoCliente"]->Value);
-			String^ nombre = safe_cast<String^>(selectedRow->Cells["Nombre"]->Value);
-			String^ direccion = safe_cast<String^>(selectedRow->Cells["Dirección"]->Value);
-			String^ telefono = safe_cast<String^>(selectedRow->Cells["NúmeroTeléfono"]->Value);
-			String^ correoElectronico = safe_cast<String^>(selectedRow->Cells["CorreoElectrónico"]->Value);
+			int codigoCliente = Convert::ToInt32(selectedRow->Cells[0]->Value);
+			String^ nombre = safe_cast<String^>(selectedRow->Cells[1]->Value);
+			String^ direccion = safe_cast<String^>(selectedRow->Cells[2]->Value);
+			String^ telefono = safe_cast<String^>(selectedRow->Cells[3]->Value);
+			String^ correoElectronico = safe_cast<String^>(selectedRow->Cells[4]->Value);
 
 			SelectedClient = gcnew Cliente(codigoCliente, nombre, direccion, telefono, correoElectronico);
 

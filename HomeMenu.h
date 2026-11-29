@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "Clients.h"
 #include "Users.h"
@@ -20,6 +26,14 @@ namespace ProyectoFinal {
 		{
 			InitializeComponent();
 			this->exitButton->Click += gcnew System::EventHandler(this, &HomeMenu::exitButton_Click);
+			// Boton de descarga de archivos (solo admin)
+			System::Windows::Forms::Button^ btnDesc = gcnew System::Windows::Forms::Button();
+			btnDesc->Text = "Descarga de archivos";
+			btnDesc->Location = System::Drawing::Point(135, 46);
+			btnDesc->Size = System::Drawing::Size(160, 32);
+			btnDesc->Click += gcnew System::EventHandler(this, &HomeMenu::fileDownloadButton_Click);
+			this->homeMenuPanel->Controls->Add(btnDesc);
+			this->fileDownloadButton = btnDesc;
 		}
 
 	public:
@@ -53,6 +67,7 @@ namespace ProyectoFinal {
 	private: System::Windows::Forms::Button^ reportsButton;
 	private: System::Windows::Forms::Button^ exitButton;
 	private: System::Windows::Forms::Button^ fileUploadButton;
+	private: System::Windows::Forms::Button^ fileDownloadButton;
 	private: 
 		bool isAdminActive = false;
 		bool isInventoryActive = false;
@@ -60,6 +75,7 @@ namespace ProyectoFinal {
 		bool isClientsActive = false;
 		bool isSalesActive = false;
 		bool isFileUploadActive = false;
+		String^ currentUserRole = "Operador";
 
 	protected:
 
@@ -257,17 +273,22 @@ namespace ProyectoFinal {
 	public:
 		void HomeMenu::ShowButtonsByProfile(String^ tipoUsuario)
 		{
+			currentUserRole = tipoUsuario;
 			if (tipoUsuario == "Administrador")
 			{
 				userAdminButton->Visible = true;
 				reportsButton->Visible = true;
 				fileUploadButton->Visible = true;
+				fileDownloadButton->Visible = true;
+				inventoryButton->Visible = true;
 			}
 			else if (tipoUsuario == "Operador")
 			{
 				userAdminButton->Visible = false;
-				reportsButton->Visible = false;
+				reportsButton->Visible = true;
 				fileUploadButton->Visible = false;
+				fileDownloadButton->Visible = false;
+				inventoryButton->Visible = false;
 			}
 		}
 
@@ -279,31 +300,28 @@ namespace ProyectoFinal {
 		}
 
 		Void clientButton_Click(Object^ sender, EventArgs^ e) {
-			if (isClientsActive) {
-				MessageBox::Show("El menú ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
-			} else{
-				isClientsActive = true;
-				clientsForm = gcnew Clients();
-				clientsForm->MdiParent = this; // Establecer el contenedor MDI como el padre
-				clientsForm->SelectClientButtonVisbility(isClientsActive);
-				if (isAdminActive) {
-					usersForm->Close();
-					isAdminActive = false;
-				}
-				if(isInventoryActive){
-					inventoryForm->Close();
-					isInventoryActive = false;
-				}
-				if (isSalesActive) {
-					salesForm->Close();
-					isSalesActive = false;
-				}
-				clientsForm->Show();
+			if (isClientsActive && clientsForm != nullptr) {
+				MessageBox::Show("El menu ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+				return;
 			}
+			isClientsActive = true;
+			clientsForm = gcnew Clients();
+			clientsForm->MdiParent = this;
+			clientsForm->SelectClientButtonVisbility(true);
+			if (isAdminActive && usersForm != nullptr) { usersForm->Close(); isAdminActive = false; }
+			if (isInventoryActive && inventoryForm != nullptr) { inventoryForm->Close(); isInventoryActive = false; }
+			if (isSalesActive && salesForm != nullptr) { salesForm->Close(); isSalesActive = false; }
+			clientsForm->FormClosed += gcnew FormClosedEventHandler(this, &HomeMenu::clientsForm_FormClosed);
+			clientsForm->Show();
 		}
 
+		Void clientsForm_FormClosed(Object^ sender, FormClosedEventArgs^ e) { isClientsActive = false; clientsForm = nullptr; }
+		Void inventoryForm_FormClosed(Object^ sender, FormClosedEventArgs^ e) { isInventoryActive = false; inventoryForm = nullptr; }
+		Void salesForm_FormClosed(Object^ sender, FormClosedEventArgs^ e) { isSalesActive = false; salesForm = nullptr; }
+		Void usersForm_FormClosed(Object^ sender, FormClosedEventArgs^ e) { isAdminActive = false; usersForm = nullptr; }
+
 		Void exitButton_Click(Object^ sender, EventArgs^ e) {
-			Windows::Forms::DialogResult confirmacion = MessageBox::Show("Desea salir del sistema? Se realizara un cierre de día al momento de cerrar sesión", "Salir del sistema", MessageBoxButtons::OKCancel, MessageBoxIcon::Exclamation);
+			Windows::Forms::DialogResult confirmacion = MessageBox::Show("Desea salir del sistema? Se realizara un cierre de dia al momento de cerrar sesion", "Salir del sistema", MessageBoxButtons::OKCancel, MessageBoxIcon::Exclamation);
 			if (confirmacion == System::Windows::Forms::DialogResult::OK) {
 				Application::Exit();
 			} else if (confirmacion == System::Windows::Forms::DialogResult::Cancel) {
@@ -313,80 +331,148 @@ namespace ProyectoFinal {
 		}
 
 		private: Void inventoryButton_Click(Object^ sender, EventArgs^ e) {
-			if (isInventoryActive) {
-				MessageBox::Show("El menú ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+			if (isInventoryActive && inventoryForm != nullptr) {
+				MessageBox::Show("El menu ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+				return;
 			}
-			else {
-				isInventoryActive = true;
-				inventoryForm = gcnew Inventory();
-				inventoryForm->MdiParent = this; // Establecer el contenedor MDI como el padre
-				if (isClientsActive) {
-					clientsForm->Close();
-					isClientsActive = false;
-				}
-				if (isAdminActive) {
-					usersForm->Close();
-					isAdminActive = false;
-				}
-				if (isSalesActive) {
-					salesForm->Close();
-					isSalesActive = false;
-				}
-				inventoryForm->Show();
-			}
+			isInventoryActive = true;
+			inventoryForm = gcnew Inventory();
+			inventoryForm->MdiParent = this;
+			if (isClientsActive && clientsForm != nullptr) { clientsForm->Close(); isClientsActive = false; }
+			if (isAdminActive && usersForm != nullptr) { usersForm->Close(); isAdminActive = false; }
+			if (isSalesActive && salesForm != nullptr) { salesForm->Close(); isSalesActive = false; }
+			inventoryForm->FormClosed += gcnew FormClosedEventHandler(this, &HomeMenu::inventoryForm_FormClosed);
+			inventoryForm->Show();
 		}
 
 		private: Void salesButton_Click(Object^ sender, EventArgs^ e) {
-			if (isSalesActive) {
-				MessageBox::Show("El menú ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+			if (isSalesActive && salesForm != nullptr) {
+				MessageBox::Show("El menu ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+				return;
 			}
-			else {
-				isSalesActive = true;
-				salesForm = gcnew SalesModule();
-				salesForm->MdiParent = this;
-				if (isClientsActive) {
-					clientsForm->Close();
-					isClientsActive = false;
-				}
-				if (isAdminActive) {
-					usersForm->Close();
-					isAdminActive = false;
-				}
-				if (isInventoryActive) {
-					inventoryForm->Close();
-					isInventoryActive = false;
-				}
-				salesForm->Show();
-			}
+			isSalesActive = true;
+			salesForm = gcnew SalesModule();
+			salesForm->MdiParent = this;
+			if (isClientsActive && clientsForm != nullptr) { clientsForm->Close(); isClientsActive = false; }
+			if (isAdminActive && usersForm != nullptr) { usersForm->Close(); isAdminActive = false; }
+			if (isInventoryActive && inventoryForm != nullptr) { inventoryForm->Close(); isInventoryActive = false; }
+			salesForm->FormClosed += gcnew FormClosedEventHandler(this, &HomeMenu::salesForm_FormClosed);
+			salesForm->Show();
 		}
 
 		private: Void userAdminButton_Click(Object^ sender, EventArgs^ e) {
-			if (isAdminActive) {
-				MessageBox::Show("El menú ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
-			} else {
-				isAdminActive = true;
-				usersForm = gcnew Users();
-				usersForm->MdiParent = this; // Establecer el contenedor MDI como el padre
-				if (isClientsActive) {
-					clientsForm->Hide();
-					isClientsActive = false;
-				}
-				if (isInventoryActive) {
-					inventoryForm->Close();
-					isInventoryActive = false;
-				}
-				if (isSalesActive) {
-					salesForm->Close();
-					isSalesActive = false;
-				}
-				usersForm->Show();
+			if (isAdminActive && usersForm != nullptr) {
+				MessageBox::Show("El menu ya se encuentra activo.", "Ventana ya abierta", MessageBoxButtons::OK, MessageBoxIcon::Exclamation);
+				return;
 			}
+			isAdminActive = true;
+			usersForm = gcnew Users();
+			usersForm->MdiParent = this;
+			if (isClientsActive && clientsForm != nullptr) { clientsForm->Close(); isClientsActive = false; }
+			if (isInventoryActive && inventoryForm != nullptr) { inventoryForm->Close(); isInventoryActive = false; }
+			if (isSalesActive && salesForm != nullptr) { salesForm->Close(); isSalesActive = false; }
+			usersForm->FormClosed += gcnew FormClosedEventHandler(this, &HomeMenu::usersForm_FormClosed);
+			usersForm->Show();
 		}
 
+	private: Void fileDownloadButton_Click(Object^ sender, EventArgs^ e) {
+		FolderBrowserDialog^ fbd = gcnew FolderBrowserDialog();
+		fbd->Description = "Seleccionar carpeta para guardar respaldo";
+		if (fbd->ShowDialog() == Windows::Forms::DialogResult::OK) {
+			array<String^>^ files = { "Clientes.csv","Productos.csv","Compras.csv","DetalleCompras.csv","Pagos.csv","Usuarios.csv" };
+			for each (String ^ f in files) {
+				String^ src = "data\\" + f;
+				if (System::IO::File::Exists(src)) {
+					System::IO::File::Copy(src, fbd->SelectedPath + "\\" + f, true);
+				}
+			}
+			MessageBox::Show("Respaldo generado correctamente.", "Descarga de archivos", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		}
+	}
+
 	private: Void fileUploadButton_Click(Object^ sender, EventArgs^ e) {
+		OpenFileDialog^ ofd = gcnew OpenFileDialog();
+		ofd->Filter = "Archivos CSV (*.csv)|*.csv";
+		ofd->Title = "Seleccionar archivo CSV para cargar";
+		if (ofd->ShowDialog() == Windows::Forms::DialogResult::OK) {
+			String^ src = ofd->FileName;
+			String^ name = System::IO::Path::GetFileName(src);
+			array<String^>^ allowed = { "Clientes.csv","Productos.csv","Compras.csv","DetalleCompras.csv","Pagos.csv","Usuarios.csv" };
+			bool ok = false;
+			for each (String ^ a in allowed) { if (String::Compare(name, a, true) == 0) { ok = true; break; } }
+			if (!ok) { MessageBox::Show("El archivo seleccionado no es uno de los archivos permitidos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error); return; }
+			// Validar cabecera
+			array<String^>^ srcLines = System::IO::File::ReadAllLines(src);
+			if (srcLines->Length == 0) { MessageBox::Show("Archivo vacio.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error); return; }
+			System::Collections::Generic::Dictionary<String^,String^>^ headers = gcnew System::Collections::Generic::Dictionary<String^,String^>();
+			headers->Add("Clientes.csv", "CodigoCliente");
+			headers->Add("Productos.csv", "CodigoProducto");
+			headers->Add("Compras.csv", "CodigoCompra");
+			headers->Add("DetalleCompras.csv", "CodigoCompra");
+			headers->Add("Pagos.csv", "CodigoPago");
+			headers->Add("Usuarios.csv", "Usuario");
+			if (!srcLines[0]->StartsWith(headers[name])) { MessageBox::Show("La cabecera del archivo no es valida.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error); return; }
+			String^ dest = "data\\" + name;
+			try {
+				System::IO::File::Copy(src, dest, true);
+				MessageBox::Show("Archivo cargado correctamente: " + name, "Carga de archivos", MessageBoxButtons::OK, MessageBoxIcon::Information);
+			}
+			catch (Exception^ ex) {
+				MessageBox::Show("Error al cargar el archivo: " + ex->Message, "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			}
+		}
 	}
 
 	private: Void reportsButton_Click(Object^ sender, EventArgs^ e) {
+		try {
+			Windows::Forms::DialogResult sortResult = MessageBox::Show("Seleccione orden de reportes.\nSi: Ascendente\nNo: Descendente", "Ordenamiento", MessageBoxButtons::YesNoCancel, MessageBoxIcon::Question);
+			if (sortResult == Windows::Forms::DialogResult::Cancel) return;
+			bool ascending = (sortResult == Windows::Forms::DialogResult::Yes);
+
+			array<String^>^ reportFiles;
+			if (String::Compare(currentUserRole, "Administrador", true) == 0) {
+				reportFiles = gcnew array<String^> { "Clientes.csv", "Productos.csv", "Compras.csv", "Pagos.csv", "Usuarios.csv" };
+			}
+			else {
+				reportFiles = gcnew array<String^> { "Clientes.csv", "Productos.csv", "Compras.csv", "Pagos.csv" };
+			}
+
+			for each (String ^ rf in reportFiles) {
+				if (!System::IO::File::Exists("data\\" + rf)) continue;
+				array<String^>^ lines = System::IO::File::ReadAllLines("data\\" + rf);
+				System::Text::StringBuilder^ sb = gcnew System::Text::StringBuilder();
+				sb->AppendLine("<html><head><meta charset='utf-8'><title>Reporte " + rf + "</title></head><body>");
+				sb->AppendLine("<h2>Reporte de " + rf + "</h2><table border='1'>");
+				if (lines->Length > 0) {
+					sb->Append("<tr>");
+					for each (String ^ h in lines[0]->Split(',')) sb->Append("<th>" + h + "</th>");
+					sb->AppendLine("</tr>");
+
+					array<String^>^ dataRows = gcnew array<String^>(lines->Length);
+					int dataCount = 0;
+					for (int i = 1; i < lines->Length; i++) {
+						if (!String::IsNullOrWhiteSpace(lines[i])) dataRows[dataCount++] = lines[i];
+					}
+					Array::Sort(dataRows, 0, dataCount);
+					if (!ascending) Array::Reverse(dataRows, 0, dataCount);
+
+					for (int i = 0; i < dataCount; i++) {
+						String^ row = dataRows[i];
+						sb->Append("<tr>");
+						for each (String ^ c in row->Split(',')) sb->Append("<td>" + c + "</td>");
+						sb->AppendLine("</tr>");
+					}
+				}
+				sb->AppendLine("</table></body></html>");
+				String^ out = "reporte_" + rf->Replace(".csv", ".html");
+				System::IO::File::WriteAllText(out, sb->ToString());
+				System::Diagnostics::Process::Start(out);
+			}
+			MessageBox::Show("Reportes generados.", "Reportes", MessageBoxButtons::OK, MessageBoxIcon::Information);
+		}
+		catch (Exception^ ex) {
+			MessageBox::Show("Error al generar reportes: " + ex->Message, "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+		}
 	}
 };
 }

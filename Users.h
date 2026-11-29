@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "GlobalVariables.h"
 
@@ -72,8 +78,8 @@ namespace ProyectoFinal {
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Metodo necesario para admitir el Disenador. No se puede modificar
+		/// el contenido de este mmetodo con el editor de codigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -186,7 +192,7 @@ namespace ProyectoFinal {
 			this->userAddressLabel->Name = L"userAddressLabel";
 			this->userAddressLabel->Size = System::Drawing::Size(55, 13);
 			this->userAddressLabel->TabIndex = 8;
-			this->userAddressLabel->Text = L"Dirección:";
+			this->userAddressLabel->Text = L"Direccion:";
 			// 
 			// label1
 			// 
@@ -195,7 +201,7 @@ namespace ProyectoFinal {
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(52, 13);
 			this->label1->TabIndex = 16;
-			this->label1->Text = L"Teléfono:";
+			this->label1->Text = L"Telefono:";
 			// 
 			// label3
 			// 
@@ -298,7 +304,7 @@ namespace ProyectoFinal {
 			this->userPasswordLabel->Name = L"userPasswordLabel";
 			this->userPasswordLabel->Size = System::Drawing::Size(64, 13);
 			this->userPasswordLabel->TabIndex = 0;
-			this->userPasswordLabel->Text = L"Contraseña:";
+			this->userPasswordLabel->Text = L"Contrasena:";
 			// 
 			// usersDataGridView
 			// 
@@ -414,23 +420,23 @@ namespace ProyectoFinal {
 			if (selectedRow != nullptr && selectedRow->Cells[0]->Value != nullptr) {
 				// Evitar la fila temporal (*)
 				if (selectedRow->Cells[0]->Value->ToString() != "*") {
-					// Cargar la información del usuario en los campos de texto
-					userUsernameText->Text = selectedRow->Cells["Usuario"]->Value->ToString();
-					userPasswordText->Text = selectedRow->Cells["Contraseña"]->Value->ToString();
-					userNameText->Text = selectedRow->Cells["Nombre"]->Value->ToString();
-					userSurnameText->Text = selectedRow->Cells["Apellido"]->Value->ToString();
-					userDocumentText->Text = selectedRow->Cells["CUI/Pasaporte"]->Value->ToString();
-					userPhoneText->Text = selectedRow->Cells["Teléfono"]->Value->ToString();
-					userEmailText->Text = selectedRow->Cells["CorreoElectrónico"]->Value->ToString();
-					userAddressText->Text = selectedRow->Cells["Dirección"]->Value->ToString();
+					// Cargar la informacion del usuario en los campos de texto
+					userUsernameText->Text = selectedRow->Cells[0]->Value->ToString();
+					userPasswordText->Text = selectedRow->Cells[1]->Value->ToString();
+					userNameText->Text = selectedRow->Cells[3]->Value->ToString();
+					userSurnameText->Text = selectedRow->Cells[4]->Value->ToString();
+					userDocumentText->Text = selectedRow->Cells[5]->Value->ToString();
+					userPhoneText->Text = selectedRow->Cells[6]->Value->ToString();
+					userEmailText->Text = selectedRow->Cells[7]->Value->ToString();
+					userAddressText->Text = selectedRow->Cells[8]->Value->ToString();
 
 					// Obtener el tipo de usuario de la fila seleccionada
-					String^ userType = selectedRow->Cells["Tipo"]->Value->ToString();
+					String^ userType = selectedRow->Cells[2]->Value->ToString();
 
-					// Convertir el tipo de usuario a mayúscula inicial si es necesario
+					// Convertir el tipo de usuario a maymayuscula inicial si es necesario
 					userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
-					// Buscar el índice del tipo de usuario en el ComboBox
+					// Buscar el indice del tipo de usuario en el ComboBox
 					int userTypeIndex = userTypeComboBox->FindStringExact(userType);
 
 					// Establecer el tipo de usuario seleccionado en el ComboBox si se encuentra
@@ -441,7 +447,7 @@ namespace ProyectoFinal {
 			}
 			else {
 				// Mostrar un mensaje de advertencia si la fila seleccionada o su valor es nulo
-				MessageBox::Show("Error: La fila seleccionada no contiene datos válidos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("Error: La fila seleccionada no contiene datos validos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			}
 		}
 	}
@@ -452,20 +458,20 @@ namespace ProyectoFinal {
 			DataGridViewRow^ selectedRow = usersDataGridView->Rows[e->RowIndex];
 
 			// Obtener los valores de la fila seleccionada
-			String^ username = safe_cast<String^>(selectedRow->Cells["Usuario"]->Value);
-			String^ password = safe_cast<String^>(selectedRow->Cells["Contraseña"]->Value);
-			String^ userType = safe_cast<String^>(selectedRow->Cells["Tipo"]->Value);
-			String^ name = safe_cast<String^>(selectedRow->Cells["Nombre"]->Value);
-			String^ surname = safe_cast<String^>(selectedRow->Cells["Apellido"]->Value);
-			String^ document = safe_cast<String^>(selectedRow->Cells["CUI/Pasaporte"]->Value);
-			String^ phone = safe_cast<String^>(selectedRow->Cells["Teléfono"]->Value);
-			String^ email = safe_cast<String^>(selectedRow->Cells["CorreoElectrónico"]->Value);
-			String^ address = safe_cast<String^>(selectedRow->Cells["Dirección"]->Value);
+			String^ username = safe_cast<String^>(selectedRow->Cells[0]->Value);
+			String^ password = safe_cast<String^>(selectedRow->Cells[1]->Value);
+			String^ userType = safe_cast<String^>(selectedRow->Cells[2]->Value);
+			String^ name = safe_cast<String^>(selectedRow->Cells[3]->Value);
+			String^ surname = safe_cast<String^>(selectedRow->Cells[4]->Value);
+			String^ document = safe_cast<String^>(selectedRow->Cells[5]->Value);
+			String^ phone = safe_cast<String^>(selectedRow->Cells[6]->Value);
+			String^ email = safe_cast<String^>(selectedRow->Cells[7]->Value);
+			String^ address = safe_cast<String^>(selectedRow->Cells[8]->Value);
 
-			// Convertir el tipo de usuario a mayúscula inicial si es necesario
+			// Convertir el tipo de usuario a maymayuscula inicial si es necesario
 			userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
-			// Verificar si el tipo de usuario existe en el ComboBox y establecerlo si es así
+			// Verificar si el tipo de usuario existe en el ComboBox y establecerlo si es asi
 			int userTypeIndex = userTypeComboBox->FindStringExact(userType);
 			if (userTypeIndex != -1) {
 				userTypeComboBox->SelectedIndex = userTypeIndex;
@@ -504,15 +510,15 @@ namespace ProyectoFinal {
 			return;
 		}
 
-		// Validar el formato del correo electrónico con una expresión regular
+		// Validar el formato del correo electronico con una expresion regular
 		if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
-			MessageBox::Show("El formato del correo electrónico no es válido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
-		// Validar el número de DPI con una expresión regular
+		// Validar el numero de DPI con una expresion regular
 		if (!Regex::IsMatch(document, "^\\d{13}$")) {
-			MessageBox::Show("El número de DPI debe contener exactamente 13 dígitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("El numero de DPI debe contener exactamente 13 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
@@ -520,10 +526,10 @@ namespace ProyectoFinal {
 		array<String^>^ rowData = { username, password, userType, name, surname, document, phone, email, address };
 		usersDataGridView->Rows->Add(rowData);
 
-		// Limpiar los campos después de agregar el usuario
+		// Limpiar los campos despues de agregar el usuario
 		userUsernameText->Text = "";
 		userPasswordText->Text = "";
-		userTypeComboBox->SelectedIndex = -1; // Limpiar la selección del ComboBox
+		userTypeComboBox->SelectedIndex = -1; // Limpiar la seleccion del ComboBox
 		userNameText->Text = "";
 		userSurnameText->Text = "";
 		userDocumentText->Text = "";
@@ -538,48 +544,52 @@ namespace ProyectoFinal {
 			DataGridViewRow^ selectedRow = usersDataGridView->SelectedRows[0];
 
 			// Obtener los nuevos valores de la fila desde los campos de texto
-			String^ name = userUsernameText->Text;
+			String^ username = userUsernameText->Text;
 			String^ password = userPasswordText->Text;
-			String^ userType = userTypeComboBox->SelectedItem->ToString(); // Obtener el tipo de usuario del ComboBox
-			String^ surname = userNameText->Text;
-			String^ document = userSurnameText->Text;
-			String^ phone = userDocumentText->Text;
-			String^ email = userPhoneText->Text;
-			String^ address = userEmailText->Text;
+			String^ userType = userTypeComboBox->SelectedItem->ToString();
+			String^ name = userNameText->Text;
+			String^ surname = userSurnameText->Text;
+			String^ document = userDocumentText->Text;
+			String^ phone = userPhoneText->Text;
+			String^ email = userEmailText->Text;
+			String^ address = userAddressText->Text;
 
-			// Validación de campos vacíos ya que todos son obligatorios para completar la información
+			// Validacion de campos vacanos ya que todos son obligatorios para completar la informacion
 			if (name == "" || password == "" || surname == "" || document == "" || phone == "" || email == "" || address == "") {
 				MessageBox::Show("Por favor, llene todos los campos", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// Validación del formato de correo electrónico con expresión regular
+			// Validacion del formato de correo electronico con expresion regular
 			if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
-				MessageBox::Show("El formato del correo electrónico no es válido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// Validación del número de teléfono para que sean exactamente 8 dígitos con expresión regular
+			// Validacion del numero de telefono para que sean exactamente 8 digitos con expresion regular
 			if (!Regex::IsMatch(phone, "^\\d{8}$")) {
-				MessageBox::Show("El número de teléfono debe contener exactamente 8 dígitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El numero de telefono debe contener exactamente 8 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			//Validación del número de documento para que sean exactamente 13 dígitos con expresión regular
+			//Validacion del numero de documento para que sean exactamente 13 digitos con expresion regular
 			if(!Regex::IsMatch(document, "^\\d{13}$")) {
-				MessageBox::Show("El número de documento debe contener exactamente 13 dígitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El numero de documento debe contener exactamente 13 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
 			// Actualizar los valores de la fila seleccionada en el DataGridView
-			selectedRow->Cells["Nombre"]->Value = name;
-			selectedRow->Cells["Apellido"]->Value = surname;
-			selectedRow->Cells["CUI/Pasaporte"]->Value = document;
-			selectedRow->Cells["Teléfono"]->Value = phone;
-			selectedRow->Cells["CorreoElectrónico"]->Value = email;
-			selectedRow->Cells["Dirección"]->Value = address;
+			selectedRow->Cells[0]->Value = username;
+			selectedRow->Cells[1]->Value = password;
+			selectedRow->Cells[2]->Value = userType;
+			selectedRow->Cells[3]->Value = name;
+			selectedRow->Cells[4]->Value = surname;
+			selectedRow->Cells[5]->Value = document;
+			selectedRow->Cells[6]->Value = phone;
+			selectedRow->Cells[7]->Value = email;
+			selectedRow->Cells[8]->Value = address;
 
-			// Convertir el tipo de usuario a mayúscula inicial si es necesario
+			// Convertir el tipo de usuario a maymayuscula inicial si es necesario
 			userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
 			// Actualizar el valor del tipo de usuario en la fila seleccionada

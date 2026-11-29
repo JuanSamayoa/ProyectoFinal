@@ -1,1 +1,2 @@
-CódigoPago,CódigoCompra,MétodoPago,MontoTotalCompra,NombreCliente
+CodigoPago,CodigoCompra,MetodoPago,MontoTotal,NombreCliente
+1,1,Efectivo,11.50,"Ana Lopez"

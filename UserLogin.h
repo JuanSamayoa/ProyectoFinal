@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "HomeMenu.h"
 #include "UserManager.h"
@@ -47,8 +53,8 @@ namespace ProyectoFinal {
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Mtodo necesario para admitir el Diseador. No se puede modificar
+		/// el contenido de este mtodo con el editor de cdigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -79,7 +85,7 @@ namespace ProyectoFinal {
 			this->passwordLabel->Name = L"passwordLabel";
 			this->passwordLabel->Size = System::Drawing::Size(67, 13);
 			this->passwordLabel->TabIndex = 1;
-			this->passwordLabel->Text = L"Contraseña: ";
+			this->passwordLabel->Text = L"Contrasena: ";
 			// 
 			// welcomeLabel
 			// 
@@ -128,7 +134,7 @@ namespace ProyectoFinal {
 			this->loginButton->Name = L"loginButton";
 			this->loginButton->Size = System::Drawing::Size(94, 23);
 			this->loginButton->TabIndex = 3;
-			this->loginButton->Text = L"Iniciar sesión";
+			this->loginButton->Text = L"Iniciar sesion";
 			this->loginButton->UseVisualStyleBackColor = true;
 			this->loginButton->Click += gcnew System::EventHandler(this, &UserLogin::button1_Click);
 			// 
@@ -197,26 +203,27 @@ namespace ProyectoFinal {
 				return;
 			}
 			if (String::IsNullOrWhiteSpace(password)) {
-				MessageBox::Show("La contraseña no puede estar vacía, verifiquela e intentelo de nuevo", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("La contrasea no puede estar vaca, verifiquela e intentelo de nuevo", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			for each (Usuario ^ usuario in userManager->usuarios) {
+			for (int i = 0; i < userManager->usuarioCount; i++) {
+				Usuario^ usuario = userManager->usuarios[i];
 				if (usuario->Username == username && usuario->Password == password) {
 					if (usuario->SesionActiva) {
-						MessageBox::Show("Este usuario ya ha iniciado sesión en otro lugar.", "Inicio de sesión denegado", MessageBoxButtons::OK, MessageBoxIcon::Warning);
+						MessageBox::Show("Este usuario ya ha iniciado sesion en otro lugar.", "Inicio de sesion denegado", MessageBoxButtons::OK, MessageBoxIcon::Warning);
 						return;
 					}
-					usuario->SesionActiva = true;  // Marcar la sesión como activa
-					MessageBox::Show("Bienvenido al sistema, " + usuario->Username, "Inicio de sesión exitoso", MessageBoxButtons::OK, MessageBoxIcon::Information);
+					usuario->SesionActiva = true;  // Marcar la sesion como activa
+					MessageBox::Show("Bienvenido al sistema, " + usuario->Username, "Inicio de sesion exitoso", MessageBoxButtons::OK, MessageBoxIcon::Information);
 					homeMenuForm->ShowButtonsByProfile(usuario->Tipo);
 					this->Visible = false;
 					homeMenuForm->ShowDialog();
-					usuario->SesionActiva = false;  // Marcar la sesión como no activa después de cerrar sesión
+					usuario->SesionActiva = false;  // Marcar la sesion como no activa despues de cerrar sesion
 					return;
 				}
 			}
-			MessageBox::Show("Usuario o contraseña incorrectos, intente de nuevo por favor", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("Usuario o contrasea incorrectos, intente de nuevo por favor", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 };
 }

@@ -1,3 +1,9 @@
+/*
+ * Proyecto: Sistema de Control de Compras - Supermercado
+ * Autor: Juan Enrique Samayoa Reyes
+ * Carnet: 9390-23-2010
+ * Curso: Programacion I
+ */
 #pragma once
 #include "GlobalVariables.h"
 
@@ -65,8 +71,8 @@ namespace ProyectoFinal {
 
 #pragma region Windows Form Designer generated code
 		/// <summary>
-		/// Método necesario para admitir el Diseñador. No se puede modificar
-		/// el contenido de este método con el editor de código.
+		/// Metodo necesario para admitir el Disenador. No se puede modificar
+		/// el contenido de este mmetodo con el editor de codigo.
 		/// </summary>
 		void InitializeComponent(void)
 		{
@@ -246,8 +252,8 @@ namespace ProyectoFinal {
 			// 
 			this->productCategoryComboBox->Items->AddRange(gcnew cli::array< System::Object^  >(16) {
 				L"Alimentos frescos", L"Frutas y verduras",
-					L"Carnes y pescados", L"Productos lácteos", L"Panadería y repostería", L"Congelados", L"Conservas y enlatados", L"Productos de despensa",
-					L"Bebidas", L"Snacks y golosinas", L"Productos de limpieza", L"Artículos de cuidado personal", L"Productos para mascotas", L"Artículos para el hogar",
+					L"Carnes y pescados", L"Productos lacteos", L"Panaderia y reposteria", L"Congelados", L"Conservas y enlatados", L"Productos de despensa",
+					L"Bebidas", L"Snacks y golosinas", L"Productos de limpieza", L"Articulos de cuidado personal", L"Productos para mascotas", L"Articulos para el hogar",
 					L"Productos de higiene personal", L"Otros"
 			});
 			this->productCategoryComboBox->Location = System::Drawing::Point(132, 99);
@@ -262,7 +268,7 @@ namespace ProyectoFinal {
 			this->productCodeLabel->Name = L"productCodeLabel";
 			this->productCodeLabel->Size = System::Drawing::Size(103, 13);
 			this->productCodeLabel->TabIndex = 11;
-			this->productCodeLabel->Text = L"Código de producto:";
+			this->productCodeLabel->Text = L"Codigo de producto:";
 			// 
 			// productCodeText
 			// 
@@ -304,7 +310,7 @@ namespace ProyectoFinal {
 			this->productDescriptionLabel->Name = L"productDescriptionLabel";
 			this->productDescriptionLabel->Size = System::Drawing::Size(66, 13);
 			this->productDescriptionLabel->TabIndex = 4;
-			this->productDescriptionLabel->Text = L"Descripción:";
+			this->productDescriptionLabel->Text = L"Descripcion:";
 			// 
 			// productLineLabel
 			// 
@@ -322,7 +328,7 @@ namespace ProyectoFinal {
 			this->productCategoryLabel->Name = L"productCategoryLabel";
 			this->productCategoryLabel->Size = System::Drawing::Size(57, 13);
 			this->productCategoryLabel->TabIndex = 2;
-			this->productCategoryLabel->Text = L"Categoría:";
+			this->productCategoryLabel->Text = L"Categoria:";
 			// 
 			// productNameLabel
 			// 
@@ -370,13 +376,13 @@ namespace ProyectoFinal {
 			DataGridViewRow^ selectedRow = inventoryDataGridView->Rows[e->RowIndex];
 
 			// Obtener los valores de la fila seleccionada
-			String^ productCode = safe_cast<String^>(selectedRow->Cells["CódigoProducto"]->Value);
-			String^ productName = safe_cast<String^>(selectedRow->Cells["Nombre"]->Value);
-			String^ productCategory = safe_cast<String^>(selectedRow->Cells["Categoría"]->Value);
-			String^ productLine = safe_cast<String^>(selectedRow->Cells["Marca"]->Value);
-			String^ productDescription = safe_cast<String^>(selectedRow->Cells["Descripción"]->Value);
-			String^ unitPrice = safe_cast<String^>(selectedRow->Cells["PrecioUnitario"]->Value);
-			String^ productQuantity = safe_cast<String^>(selectedRow->Cells["CantidadStock"]->Value);
+			String^ productCode = safe_cast<String^>(selectedRow->Cells[0]->Value);
+			String^ productName = safe_cast<String^>(selectedRow->Cells[1]->Value);
+			String^ productCategory = safe_cast<String^>(selectedRow->Cells[2]->Value);
+			String^ productLine = safe_cast<String^>(selectedRow->Cells[3]->Value);
+			String^ productDescription = safe_cast<String^>(selectedRow->Cells[4]->Value);
+			String^ unitPrice = safe_cast<String^>(selectedRow->Cells[5]->Value);
+			String^ productQuantity = safe_cast<String^>(selectedRow->Cells[6]->Value);
 
 			// Asignar los valores a los campos correspondientes
 			productCodeText->Text = productCode;
@@ -388,8 +394,8 @@ namespace ProyectoFinal {
 			productQuantityText->Text = productQuantity;
 		}
 		else {
-			// Mostrar un mensaje de advertencia si la fila seleccionada es inválida
-			MessageBox::Show("La fila seleccionada no es válida.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			// Mostrar un mensaje de advertencia si la fila seleccionada es invalida
+			MessageBox::Show("La fila seleccionada no es valida.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 		}
 	}
 
@@ -409,22 +415,22 @@ namespace ProyectoFinal {
 			return;
 		}
 
-		// Validación del formato de precio con expresión regular
+		// Validacion del formato de precio con expresion regular
 		if (!Regex::IsMatch(price, "^[0-9]+(\\.[0-9]{1,2})?$")) {
-			MessageBox::Show("El formato del precio no es válido. Debe ser un número válido con hasta dos decimales.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("El formato del precio no es valido. Debe ser un numero valido con hasta dos decimales.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
-		// Validación de la cantidad con expresión regular
+		// Validacion de la cantidad con expresion regular
 		if (!Regex::IsMatch(quantity, "^\\d+$")) {
-			MessageBox::Show("La cantidad debe ser un número entero positivo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+			MessageBox::Show("La cantidad debe ser un numero entero positivo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
-		// Aquí incluirías la validación de los datos antes de añadirlos
+		// Aqui incluirias la validacion de los datos antes de anadirlos
 		inventoryDataGridView->Rows->Add(inventoryIndex, name, category, line, description, price, quantity);
 
-		// Limpiar los campos después de añadir el producto
+		// Limpiar los campos despues de anadir el producto
 		productCodeText->Text = "";
 		productNameText->Text = "";
 		productCategoryComboBox->SelectedIndex = -1;
@@ -447,32 +453,32 @@ namespace ProyectoFinal {
 			String^ unitPrice = unitPriceText->Text;
 			String^ productQuantity = productQuantityText->Text;
 
-			// Validación de campos vacíos ya que todos son obligatorios para completar la información
+			// Validacion de campos vacanos ya que todos son obligatorios para completar la informacion
 			if (productCode == "" || productName == "" || productCategory == "" || productLine == "" || productDescription == "" || unitPrice == "" || productQuantity == "") {
 				MessageBox::Show("Por favor, llene todos los campos", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// Validación del formato de precio con expresión regular
+			// Validacion del formato de precio con expresion regular
 			if (!Regex::IsMatch(unitPrice, "^[0-9]+(\\.[0-9]{1,2})?$")) {
-				MessageBox::Show("El formato del precio no es válido. Debe ser un número válido con hasta dos decimales.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("El formato del precio no es valido. Debe ser un numero valido con hasta dos decimales.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// Validación de la cantidad con expresión regular
+			// Validacion de la cantidad con expresion regular
 			if (!Regex::IsMatch(productQuantity, "^\\d+$")) {
-				MessageBox::Show("La cantidad debe ser un número entero positivo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
+				MessageBox::Show("La cantidad debe ser un numero entero positivo.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
 			// Actualizar los valores de la fila seleccionada en el DataGridView
-			selectedRow->Cells["CódigoProducto"]->Value = productCode;
-			selectedRow->Cells["Nombre"]->Value = productName;
-			selectedRow->Cells["Categoría"]->Value = productCategory;
-			selectedRow->Cells["Marca"]->Value = productLine;
-			selectedRow->Cells["Descripción"]->Value = productDescription;
-			selectedRow->Cells["PrecioUnitario"]->Value = unitPrice;
-			selectedRow->Cells["CantidadStock"]->Value = productQuantity;
+			selectedRow->Cells[0]->Value = productCode;
+			selectedRow->Cells[1]->Value = productName;
+			selectedRow->Cells[2]->Value = productCategory;
+			selectedRow->Cells[3]->Value = productLine;
+			selectedRow->Cells[4]->Value = productDescription;
+			selectedRow->Cells[5]->Value = unitPrice;
+			selectedRow->Cells[6]->Value = productQuantity;
 		}
 		else {
 			MessageBox::Show("Por favor, selecciona una fila para modificar.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
