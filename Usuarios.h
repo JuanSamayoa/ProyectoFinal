@@ -23,7 +23,7 @@ namespace ProyectoFinal{
         String^ Telefono;
         String^ CorreoElectronico;
         String^ Direccion;
-        bool SesionActiva;  // Nuevo campo para gestionar la sesión
+        bool SesionActiva;  // Nuevo campo para gestionar la sesion
 
         Usuario(String^ username, String^ password, String^ tipo, String^ nombre, String^ apellido, String^ cui, String^ telefono, String^ correoElectronico, String^ direccion)
         {
@@ -36,7 +36,7 @@ namespace ProyectoFinal{
             Telefono = telefono;
             CorreoElectronico = correoElectronico;
             Direccion = direccion;
-            SesionActiva = false;  // Inicializar la sesión como no activa
+            SesionActiva = false;  // Inicializar la sesion como no activa
         }
     };
 }

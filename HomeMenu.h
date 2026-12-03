@@ -29,10 +29,10 @@ namespace ProyectoFinal {
 			// Boton de descarga de archivos (solo admin)
 			System::Windows::Forms::Button^ btnDesc = gcnew System::Windows::Forms::Button();
 			btnDesc->Text = "Descarga de archivos";
-			btnDesc->Location = System::Drawing::Point(135, 46);
 			btnDesc->Size = System::Drawing::Size(160, 32);
+			btnDesc->Margin = System::Windows::Forms::Padding(4);
 			btnDesc->Click += gcnew System::EventHandler(this, &HomeMenu::fileDownloadButton_Click);
-			this->homeMenuPanel->Controls->Add(btnDesc);
+			this->buttonFlowPanel->Controls->Add(btnDesc);
 			this->fileDownloadButton = btnDesc;
 		}
 
@@ -47,6 +47,9 @@ namespace ProyectoFinal {
 	public:
 	private: Clients^ clientsForm;
 	private: System::Windows::Forms::Panel^ homeMenuPanel;
+	private: System::Windows::Forms::FlowLayoutPanel^ buttonFlowPanel;
+	private: System::Windows::Forms::Panel^ infoPanel;
+	private: System::Windows::Forms::Panel^ dashboardPanel;
 	private: Users^ usersForm;
 	private: Inventory^ inventoryForm;
 	private: SalesModule^ salesForm;
@@ -96,165 +99,141 @@ namespace ProyectoFinal {
 			this->homeDateLabel = (gcnew System::Windows::Forms::Label());
 			this->welcomeLabelText = (gcnew System::Windows::Forms::Label());
 			this->homeMenuPanel = (gcnew System::Windows::Forms::Panel());
+			this->buttonFlowPanel = (gcnew System::Windows::Forms::FlowLayoutPanel());
+			this->infoPanel = (gcnew System::Windows::Forms::Panel());
+			this->dashboardPanel = (gcnew System::Windows::Forms::Panel());
 			this->homeMenuPanel->SuspendLayout();
-			// 
+			this->buttonFlowPanel->SuspendLayout();
+			this->infoPanel->SuspendLayout();
+			this->dashboardPanel->SuspendLayout();
+			this->SuspendLayout();
+			//
+			// buttonFlowPanel
+			//
+			this->buttonFlowPanel->Dock = System::Windows::Forms::DockStyle::Left;
+			this->buttonFlowPanel->Width = 620;
+			this->buttonFlowPanel->FlowDirection = System::Windows::Forms::FlowDirection::LeftToRight;
+			this->buttonFlowPanel->WrapContents = true;
+			this->buttonFlowPanel->Padding = System::Windows::Forms::Padding(8);
+			this->buttonFlowPanel->AutoScroll = true;
+			//
 			// clientButton
-			// 
-			this->clientButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->clientButton->Location = System::Drawing::Point(12, 12);
-			this->clientButton->Name = L"clientButton";
-			this->clientButton->Size = System::Drawing::Size(117, 27);
-			this->clientButton->TabIndex = 0;
+			//
+			this->clientButton->Size = System::Drawing::Size(120, 32);
+			this->clientButton->Margin = System::Windows::Forms::Padding(4);
 			this->clientButton->Text = L"Clientes";
 			this->clientButton->UseVisualStyleBackColor = true;
 			this->clientButton->Click += gcnew System::EventHandler(this, &HomeMenu::clientButton_Click);
-			// 
+			this->buttonFlowPanel->Controls->Add(this->clientButton);
+			//
 			// inventoryButton
-			// 
-			this->inventoryButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->inventoryButton->Location = System::Drawing::Point(135, 12);
-			this->inventoryButton->Name = L"inventoryButton";
-			this->inventoryButton->Size = System::Drawing::Size(117, 27);
-			this->inventoryButton->TabIndex = 1;
+			//
+			this->inventoryButton->Size = System::Drawing::Size(120, 32);
+			this->inventoryButton->Margin = System::Windows::Forms::Padding(4);
 			this->inventoryButton->Text = L"Inventario";
 			this->inventoryButton->UseVisualStyleBackColor = true;
 			this->inventoryButton->Click += gcnew System::EventHandler(this, &HomeMenu::inventoryButton_Click);
-			// 
+			this->buttonFlowPanel->Controls->Add(this->inventoryButton);
+			//
 			// salesButton
-			// 
-			this->salesButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->salesButton->Location = System::Drawing::Point(258, 12);
-			this->salesButton->Name = L"salesButton";
-			this->salesButton->Size = System::Drawing::Size(117, 27);
-			this->salesButton->TabIndex = 2;
+			//
+			this->salesButton->Size = System::Drawing::Size(160, 32);
+			this->salesButton->Margin = System::Windows::Forms::Padding(4);
 			this->salesButton->Text = L"Venta de productos";
 			this->salesButton->UseVisualStyleBackColor = true;
 			this->salesButton->Click += gcnew System::EventHandler(this, &HomeMenu::salesButton_Click);
-			// 
+			this->buttonFlowPanel->Controls->Add(this->salesButton);
+			//
 			// userAdminButton
-			// 
-			this->userAdminButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->userAdminButton->Location = System::Drawing::Point(12, 45);
-			this->userAdminButton->Name = L"userAdminButton";
-			this->userAdminButton->Size = System::Drawing::Size(117, 27);
-			this->userAdminButton->TabIndex = 3;
+			//
+			this->userAdminButton->Size = System::Drawing::Size(160, 32);
+			this->userAdminButton->Margin = System::Windows::Forms::Padding(4);
 			this->userAdminButton->Text = L"Gestion de usuarios";
 			this->userAdminButton->UseVisualStyleBackColor = true;
 			this->userAdminButton->Click += gcnew System::EventHandler(this, &HomeMenu::userAdminButton_Click);
-			// 
+			this->buttonFlowPanel->Controls->Add(this->userAdminButton);
+			//
 			// reportsButton
-			// 
-			this->reportsButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->reportsButton->Location = System::Drawing::Point(258, 45);
-			this->reportsButton->Name = L"reportsButton";
-			this->reportsButton->Size = System::Drawing::Size(117, 25);
-			this->reportsButton->TabIndex = 4;
+			//
+			this->reportsButton->Size = System::Drawing::Size(120, 32);
+			this->reportsButton->Margin = System::Windows::Forms::Padding(4);
 			this->reportsButton->Text = L"Reportes";
 			this->reportsButton->UseVisualStyleBackColor = true;
 			this->reportsButton->Click += gcnew System::EventHandler(this, &HomeMenu::reportsButton_Click);
-			// 
-			// exitButton
-			// 
-			this->exitButton->Dock = System::Windows::Forms::DockStyle::Right;
-			this->exitButton->Location = System::Drawing::Point(609, 0);
-			this->exitButton->Name = L"exitButton";
-			this->exitButton->Size = System::Drawing::Size(75, 87);
-			this->exitButton->TabIndex = 6;
-			this->exitButton->Text = L"Salir";
-			this->exitButton->UseVisualStyleBackColor = true;
-			this->exitButton->Click += gcnew System::EventHandler(this, &HomeMenu::exitButton_Click);
-			// 
+			this->buttonFlowPanel->Controls->Add(this->reportsButton);
+			//
 			// fileUploadButton
-			// 
-			this->fileUploadButton->Anchor = System::Windows::Forms::AnchorStyles::None;
-			this->fileUploadButton->Location = System::Drawing::Point(135, 46);
-			this->fileUploadButton->Name = L"fileUploadButton";
-			this->fileUploadButton->Size = System::Drawing::Size(117, 26);
-			this->fileUploadButton->TabIndex = 7;
+			//
+			this->fileUploadButton->Size = System::Drawing::Size(160, 32);
+			this->fileUploadButton->Margin = System::Windows::Forms::Padding(4);
 			this->fileUploadButton->Text = L"Carga de archivos";
 			this->fileUploadButton->UseVisualStyleBackColor = true;
 			this->fileUploadButton->Click += gcnew System::EventHandler(this, &HomeMenu::fileUploadButton_Click);
-			// 
-			// label2
-			// 
-			this->label2->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->label2->AutoSize = true;
-			this->label2->Location = System::Drawing::Point(418, 59);
-			this->label2->Name = L"label2";
-			this->label2->Size = System::Drawing::Size(89, 13);
-			this->label2->TabIndex = 12;
-			this->label2->Text = L"La hora actual es";
-			this->label2->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
-			// label1
-			// 
-			this->label1->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->label1->AutoSize = true;
-			this->label1->Location = System::Drawing::Point(412, 36);
-			this->label1->Name = L"label1";
-			this->label1->Size = System::Drawing::Size(95, 13);
-			this->label1->TabIndex = 11;
-			this->label1->Text = L"La fecha actual es";
-			this->label1->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
-			// homeTimeLabel
-			// 
-			this->homeTimeLabel->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->homeTimeLabel->AutoSize = true;
-			this->homeTimeLabel->Location = System::Drawing::Point(513, 59);
-			this->homeTimeLabel->Name = L"homeTimeLabel";
-			this->homeTimeLabel->Size = System::Drawing::Size(28, 13);
-			this->homeTimeLabel->TabIndex = 10;
-			this->homeTimeLabel->Text = L"hora";
-			this->homeTimeLabel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
-			// homeDateLabel
-			// 
-			this->homeDateLabel->Anchor = System::Windows::Forms::AnchorStyles::Top;
-			this->homeDateLabel->AutoSize = true;
-			this->homeDateLabel->Location = System::Drawing::Point(513, 36);
-			this->homeDateLabel->Name = L"homeDateLabel";
-			this->homeDateLabel->Size = System::Drawing::Size(34, 13);
-			this->homeDateLabel->TabIndex = 9;
-			this->homeDateLabel->Text = L"fecha";
-			this->homeDateLabel->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
-			// welcomeLabelText
-			// 
-			this->welcomeLabelText->Anchor = System::Windows::Forms::AnchorStyles::Top;
+			this->buttonFlowPanel->Controls->Add(this->fileUploadButton);
+			//
+			// infoPanel
+			//
+			this->infoPanel->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->welcomeLabelText->AutoSize = true;
-			this->welcomeLabelText->Location = System::Drawing::Point(438, 9);
-			this->welcomeLabelText->Name = L"welcomeLabelText";
-			this->welcomeLabelText->Size = System::Drawing::Size(97, 13);
-			this->welcomeLabelText->TabIndex = 8;
 			this->welcomeLabelText->Text = L"Bienvenido usuario";
-			this->welcomeLabelText->TextAlign = System::Drawing::ContentAlignment::MiddleCenter;
-			// 
+			this->welcomeLabelText->Location = System::Drawing::Point(10, 8);
+			this->label1->AutoSize = true;
+			this->label1->Text = L"La fecha actual es";
+			this->label1->Location = System::Drawing::Point(10, 32);
+			this->homeDateLabel->AutoSize = true;
+			this->homeDateLabel->Text = L"fecha";
+			this->homeDateLabel->Location = System::Drawing::Point(130, 32);
+			this->label2->AutoSize = true;
+			this->label2->Text = L"La hora actual es";
+			this->label2->Location = System::Drawing::Point(10, 56);
+			this->homeTimeLabel->AutoSize = true;
+			this->homeTimeLabel->Text = L"hora";
+			this->homeTimeLabel->Location = System::Drawing::Point(130, 56);
+			this->infoPanel->Controls->Add(this->welcomeLabelText);
+			this->infoPanel->Controls->Add(this->label1);
+			this->infoPanel->Controls->Add(this->homeDateLabel);
+			this->infoPanel->Controls->Add(this->label2);
+			this->infoPanel->Controls->Add(this->homeTimeLabel);
+			//
+			// exitButton
+			//
+			this->exitButton->Dock = System::Windows::Forms::DockStyle::Right;
+			this->exitButton->Size = System::Drawing::Size(75, 0);
+			this->exitButton->Text = L"Salir";
+			this->exitButton->UseVisualStyleBackColor = true;
+			this->exitButton->Click += gcnew System::EventHandler(this, &HomeMenu::exitButton_Click);
+			//
+			// dashboardPanel
+			//
+			this->dashboardPanel->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->dashboardPanel->BackColor = System::Drawing::SystemColors::Control;
+			System::Windows::Forms::Label^ dashTitleLabel = gcnew System::Windows::Forms::Label();
+			dashTitleLabel->Text = L"Sistema de Control de Compras";
+			dashTitleLabel->Font = gcnew System::Drawing::Font(L"Segoe UI", 18, System::Drawing::FontStyle::Bold);
+			dashTitleLabel->AutoSize = true;
+			dashTitleLabel->Location = System::Drawing::Point(24, 24);
+			System::Windows::Forms::Label^ dashSubtitleLabel = gcnew System::Windows::Forms::Label();
+			dashSubtitleLabel->Text = L"Seleccione un modulo del menu superior para comenzar.";
+			dashSubtitleLabel->Font = gcnew System::Drawing::Font(L"Segoe UI", 11);
+			dashSubtitleLabel->AutoSize = true;
+			dashSubtitleLabel->Location = System::Drawing::Point(24, 62);
+			this->dashboardPanel->Controls->Add(dashTitleLabel);
+			this->dashboardPanel->Controls->Add(dashSubtitleLabel);
+			//
 			// homeMenuPanel
-			// 
+			//
 			this->homeMenuPanel->Controls->Add(this->exitButton);
-			this->homeMenuPanel->Controls->Add(this->label2);
-			this->homeMenuPanel->Controls->Add(this->welcomeLabelText);
-			this->homeMenuPanel->Controls->Add(this->label1);
-			this->homeMenuPanel->Controls->Add(this->homeTimeLabel);
-			this->homeMenuPanel->Controls->Add(this->clientButton);
-			this->homeMenuPanel->Controls->Add(this->homeDateLabel);
-			this->homeMenuPanel->Controls->Add(this->userAdminButton);
-			this->homeMenuPanel->Controls->Add(this->inventoryButton);
-			this->homeMenuPanel->Controls->Add(this->reportsButton);
-			this->homeMenuPanel->Controls->Add(this->fileUploadButton);
-			this->homeMenuPanel->Controls->Add(this->salesButton);
+			this->homeMenuPanel->Controls->Add(this->infoPanel);
+			this->homeMenuPanel->Controls->Add(this->buttonFlowPanel);
 			this->homeMenuPanel->Dock = System::Windows::Forms::DockStyle::Top;
-			this->homeMenuPanel->Location = System::Drawing::Point(0, 0);
-			this->homeMenuPanel->Name = L"homeMenuPanel";
-			this->homeMenuPanel->Size = System::Drawing::Size(684, 87);
-			this->homeMenuPanel->TabIndex = 13;
-			// 
+			this->homeMenuPanel->Height = 88;
+			//
 			// HomeMenu
-			// 
+			//
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
 			this->ClientSize = System::Drawing::Size(684, 661);
+			this->Controls->Add(this->dashboardPanel);
 			this->Controls->Add(this->homeMenuPanel);
 			this->IsMdiContainer = true;
 			this->Name = L"HomeMenu";
@@ -262,9 +241,16 @@ namespace ProyectoFinal {
 			this->Text = L"Menu Principal";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &HomeMenu::MenuPrincipal_Load);
+			this->MdiChildActivate += gcnew System::EventHandler(this, &HomeMenu::HomeMenu_MdiChildActivate);
 			this->homeMenuPanel->ResumeLayout(false);
 			this->homeMenuPanel->PerformLayout();
-
+			this->buttonFlowPanel->ResumeLayout(false);
+			this->infoPanel->ResumeLayout(false);
+			this->infoPanel->PerformLayout();
+			this->dashboardPanel->ResumeLayout(false);
+			this->dashboardPanel->PerformLayout();
+			this->ResumeLayout(false);
+			this->PerformLayout();
 		}
 #pragma endregion
 
@@ -293,10 +279,17 @@ namespace ProyectoFinal {
 		}
 
 
+	private: Void HomeMenu_MdiChildActivate(Object^ sender, EventArgs^ e) {
+		if (this->dashboardPanel != nullptr) {
+			this->dashboardPanel->Visible = (this->ActiveMdiChild == nullptr);
+		}
+	}
+
 	private: 
 		Void MenuPrincipal_Load(Object^ sender, EventArgs^ e) {
 			homeDateLabel->Text = DateTime::Now.ToString("dd/MM/yyyy");
 			homeTimeLabel->Text = DateTime::Now.ToString("hh:mm:ss tt");
+			this->Font = gcnew System::Drawing::Font(L"Segoe UI", 9);
 		}
 
 		Void clientButton_Click(Object^ sender, EventArgs^ e) {
@@ -425,7 +418,24 @@ namespace ProyectoFinal {
 
 	private: Void reportsButton_Click(Object^ sender, EventArgs^ e) {
 		try {
-			Windows::Forms::DialogResult sortResult = MessageBox::Show("Seleccione orden de reportes.\nSi: Ascendente\nNo: Descendente", "Ordenamiento", MessageBoxButtons::YesNoCancel, MessageBoxIcon::Question);
+			Form^ sortDialog = gcnew Form();
+			sortDialog->Text = L"Ordenamiento de reportes";
+			sortDialog->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+			sortDialog->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
+			sortDialog->ClientSize = System::Drawing::Size(360, 150);
+			sortDialog->MaximizeBox = false;
+			sortDialog->MinimizeBox = false;
+			Label^ sortLabel = gcnew Label();
+			sortLabel->Text = L"Seleccione el orden para generar los reportes.";
+			sortLabel->AutoSize = true;
+			sortLabel->Location = System::Drawing::Point(16, 16);
+			sortDialog->Controls->Add(sortLabel);
+			Button^ ascButton = gcnew Button(); ascButton->Text = L"Ascendente"; ascButton->DialogResult = System::Windows::Forms::DialogResult::Yes; ascButton->Location = System::Drawing::Point(16, 56); ascButton->Size = System::Drawing::Size(100, 32); sortDialog->Controls->Add(ascButton);
+			Button^ descButton = gcnew Button(); descButton->Text = L"Descendente"; descButton->DialogResult = System::Windows::Forms::DialogResult::No; descButton->Location = System::Drawing::Point(128, 56); descButton->Size = System::Drawing::Size(100, 32); sortDialog->Controls->Add(descButton);
+			Button^ cancelSortButton = gcnew Button(); cancelSortButton->Text = L"Cancelar"; cancelSortButton->DialogResult = System::Windows::Forms::DialogResult::Cancel; cancelSortButton->Location = System::Drawing::Point(240, 56); cancelSortButton->Size = System::Drawing::Size(100, 32); sortDialog->Controls->Add(cancelSortButton);
+			sortDialog->AcceptButton = ascButton;
+			sortDialog->CancelButton = cancelSortButton;
+			Windows::Forms::DialogResult sortResult = sortDialog->ShowDialog(this);
 			if (sortResult == Windows::Forms::DialogResult::Cancel) return;
 			bool ascending = (sortResult == Windows::Forms::DialogResult::Yes);
 

@@ -122,7 +122,10 @@ namespace ProyectoFinal {
             writer->WriteLine();
 
             // Escribir los registros
-            for (int i = 0; i < grid->Rows->Count - 1; i++) { // Iterar solo hasta grid->Rows->Count - 1
+            for (int i = 0; i < grid->Rows->Count - 1; i++) { // La ultima fila corresponde a la fila de insercion
+                DataGridViewRow^ row = grid->Rows[i];
+                if (row == nullptr) continue;
+                if (row->IsNewRow) continue;
                 for (int j = 0; j < grid->Columns->Count; j++) {
                     String^ value = Convert::ToString(grid->Rows[i]->Cells[j]->Value);
                     if (j == grid->Columns->Count - 1 && grid->Columns[j]->HeaderText == "Direccion") {

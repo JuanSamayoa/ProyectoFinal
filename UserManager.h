@@ -48,9 +48,9 @@ namespace ProyectoFinal {
                         lines = System::IO::File::ReadAllLines("data\\Usuarios.csv");
                     }
                 }
-                if (lines != nullptr) {
+                if (lines != nullptr) { bool esCabecera = true;
                     for each (String ^ line in lines) {
-                        if (String::IsNullOrWhiteSpace(line)) continue;
+                        if (String::IsNullOrWhiteSpace(line)) continue; if (esCabecera) { esCabecera = false; continue; }
                         array<String^>^ datos = line->Split(',');
                         if (datos->Length >= 9 && usuarioCount < usuarios->Length) {
                             usuarios[usuarioCount++] = gcnew Usuario(datos[0], datos[1], datos[2], datos[3], datos[4], datos[5], datos[6], datos[7], datos[8]);

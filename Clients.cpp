@@ -151,6 +151,9 @@ void Clients::SaveCustomerData(String^ filePath, DataGridView^ grid) {
 
         // Escribir los datos
         for (int i = 0; i < grid->RowCount - 1; i++) {
+            DataGridViewRow^ row = grid->Rows[i];
+            if (row == nullptr) continue;
+            if (row->IsNewRow) continue;
             for (int j = 0; j < grid->ColumnCount; j++) {
                 Object^ value = grid->Rows[i]->Cells[j]->Value;
                 if (value != nullptr) {

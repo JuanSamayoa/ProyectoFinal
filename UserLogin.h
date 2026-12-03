@@ -90,7 +90,7 @@ namespace ProyectoFinal {
 			// welcomeLabel
 			// 
 			this->welcomeLabel->AutoSize = true;
-			this->welcomeLabel->Font = (gcnew System::Drawing::Font(L"Arial", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+			this->welcomeLabel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 15.75F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->welcomeLabel->Location = System::Drawing::Point(152, 27);
 			this->welcomeLabel->Name = L"welcomeLabel";
@@ -120,7 +120,7 @@ namespace ProyectoFinal {
 			// welcomeInfoLabel
 			// 
 			this->welcomeInfoLabel->AutoSize = true;
-			this->welcomeInfoLabel->Font = (gcnew System::Drawing::Font(L"Arial Narrow", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
+			this->welcomeInfoLabel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.75F, System::Drawing::FontStyle::Regular, System::Drawing::GraphicsUnit::Point,
 				static_cast<System::Byte>(0)));
 			this->welcomeInfoLabel->Location = System::Drawing::Point(109, 64);
 			this->welcomeInfoLabel->Name = L"welcomeInfoLabel";
@@ -171,6 +171,7 @@ namespace ProyectoFinal {
 			this->Controls->Add(this->welcomeLabel);
 			this->Controls->Add(this->passwordLabel);
 			this->Controls->Add(this->usernameLabel);
+			this->AcceptButton = this->loginButton;
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedSingle;
 			this->Name = L"UserLogin";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterScreen;

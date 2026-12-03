@@ -70,6 +70,10 @@ namespace ProyectoFinal {
 	private: System::Windows::Forms::Label^ saveReminderLabel;
 	private: System::Windows::Forms::Button^ clearButton;
 	private: System::Windows::Forms::Button^ selectClientButton;
+	private: System::Windows::Forms::Panel^ topPanel;
+	private: System::Windows::Forms::Panel^ leftPanel;
+	private: System::Windows::Forms::Panel^ rightPanel;
+	private: System::Windows::Forms::Panel^ bottomPanel;
 
 	//Variable de ruta del archivo CSV
 	private: String^ filePath = "data\\Clientes.csv";
@@ -81,6 +85,10 @@ namespace ProyectoFinal {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			this->topPanel = (gcnew System::Windows::Forms::Panel());
+			this->leftPanel = (gcnew System::Windows::Forms::Panel());
+			this->rightPanel = (gcnew System::Windows::Forms::Panel());
+			this->bottomPanel = (gcnew System::Windows::Forms::Panel());
 			this->groupBox1 = (gcnew System::Windows::Forms::GroupBox());
 			this->clearButton = (gcnew System::Windows::Forms::Button());
 			this->clientCodeLabel = (gcnew System::Windows::Forms::Label());
@@ -101,15 +109,38 @@ namespace ProyectoFinal {
 			this->clientsDataGridView = (gcnew System::Windows::Forms::DataGridView());
 			this->saveReminderLabel = (gcnew System::Windows::Forms::Label());
 			this->selectClientButton = (gcnew System::Windows::Forms::Button());
+			this->topPanel->SuspendLayout();
+			this->leftPanel->SuspendLayout();
+			this->rightPanel->SuspendLayout();
+			this->bottomPanel->SuspendLayout();
 			this->groupBox1->SuspendLayout();
 			this->actionControlBox->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->clientsDataGridView))->BeginInit();
 			this->SuspendLayout();
-			// 
+			//
+			// topPanel
+			//
+			this->topPanel->Dock = System::Windows::Forms::DockStyle::Top;
+			this->topPanel->Height = 44;
+			System::Windows::Forms::Label^ clientsTitleLabel = gcnew System::Windows::Forms::Label();
+			clientsTitleLabel->Text = L"Modulo de clientes";
+			clientsTitleLabel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			clientsTitleLabel->AutoSize = true;
+			clientsTitleLabel->Location = System::Drawing::Point(12, 10);
+			this->topPanel->Controls->Add(clientsTitleLabel);
+			//
+			// leftPanel
+			//
+			this->leftPanel->Dock = System::Windows::Forms::DockStyle::Left;
+			this->leftPanel->Width = 340;
+			this->groupBox1->Dock = System::Windows::Forms::DockStyle::Top;
+			this->groupBox1->Height = 250;
+			this->leftPanel->Controls->Add(this->groupBox1);
+			//
 			// groupBox1
-			// 
+			//
+			this->groupBox1->Text = L"Informacion del cliente";
 			this->groupBox1->Controls->Add(this->selectClientButton);
-			this->groupBox1->Controls->Add(this->clearButton);
 			this->groupBox1->Controls->Add(this->clientCodeLabel);
 			this->groupBox1->Controls->Add(this->clientCodeText);
 			this->groupBox1->Controls->Add(this->clientEmailText);
@@ -120,191 +151,105 @@ namespace ProyectoFinal {
 			this->groupBox1->Controls->Add(this->clientPhoneLabel);
 			this->groupBox1->Controls->Add(this->clientAddressLabel);
 			this->groupBox1->Controls->Add(this->clientFullNameLabel);
-			this->groupBox1->Location = System::Drawing::Point(12, 50);
-			this->groupBox1->Name = L"groupBox1";
-			this->groupBox1->Size = System::Drawing::Size(340, 242);
-			this->groupBox1->TabIndex = 0;
-			this->groupBox1->TabStop = false;
-			this->groupBox1->Text = L"InformaciaIn del cliente";
-			// 
+			//
 			// clearButton
-			// 
-			this->clearButton->Location = System::Drawing::Point(252, 19);
+			//
+			this->clearButton->Location = System::Drawing::Point(530, 17);
 			this->clearButton->Name = L"clearButton";
-			this->clearButton->Size = System::Drawing::Size(75, 23);
+			this->clearButton->Size = System::Drawing::Size(104, 32);
 			this->clearButton->TabIndex = 108;
 			this->clearButton->Text = L"Limpiar";
 			this->clearButton->UseVisualStyleBackColor = true;
 			this->clearButton->Click += gcnew System::EventHandler(this, &Clients::clearButton_Click);
-			// 
+			//
 			// clientCodeLabel
-			// 
+			//
 			this->clientCodeLabel->AutoSize = true;
 			this->clientCodeLabel->Location = System::Drawing::Point(13, 41);
 			this->clientCodeLabel->Name = L"clientCodeLabel";
 			this->clientCodeLabel->Size = System::Drawing::Size(92, 13);
 			this->clientCodeLabel->TabIndex = 11;
-			this->clientCodeLabel->Text = L"CaIdigo de cliente:";
-			// 
+			this->clientCodeLabel->Text = L"Codigo de cliente:";
+			//
 			// clientCodeText
-			// 
+			//
 			this->clientCodeText->Enabled = false;
 			this->clientCodeText->Location = System::Drawing::Point(113, 38);
 			this->clientCodeText->MaxLength = 25;
 			this->clientCodeText->Name = L"clientCodeText";
-			this->clientCodeText->Size = System::Drawing::Size(64, 20);
+			this->clientCodeText->Size = System::Drawing::Size(64, 24);
 			this->clientCodeText->TabIndex = 0;
-			// 
+			//
 			// clientEmailText
-			// 
+			//
 			this->clientEmailText->Location = System::Drawing::Point(113, 165);
 			this->clientEmailText->MaxLength = 30;
 			this->clientEmailText->Name = L"clientEmailText";
-			this->clientEmailText->Size = System::Drawing::Size(155, 20);
+			this->clientEmailText->Size = System::Drawing::Size(155, 24);
 			this->clientEmailText->TabIndex = 4;
-			// 
+			//
 			// clientPhoneText
-			// 
+			//
 			this->clientPhoneText->Location = System::Drawing::Point(113, 134);
 			this->clientPhoneText->MaxLength = 8;
 			this->clientPhoneText->Name = L"clientPhoneText";
-			this->clientPhoneText->Size = System::Drawing::Size(155, 20);
+			this->clientPhoneText->Size = System::Drawing::Size(155, 24);
 			this->clientPhoneText->TabIndex = 3;
-			// 
+			//
 			// clientAddressText
-			// 
+			//
 			this->clientAddressText->Location = System::Drawing::Point(113, 104);
 			this->clientAddressText->MaxLength = 50;
 			this->clientAddressText->Name = L"clientAddressText";
-			this->clientAddressText->Size = System::Drawing::Size(155, 20);
+			this->clientAddressText->Size = System::Drawing::Size(155, 24);
 			this->clientAddressText->TabIndex = 2;
-			// 
+			//
 			// clientNameText
-			// 
+			//
 			this->clientNameText->Location = System::Drawing::Point(113, 75);
 			this->clientNameText->MaxLength = 25;
 			this->clientNameText->Name = L"clientNameText";
-			this->clientNameText->Size = System::Drawing::Size(155, 20);
+			this->clientNameText->Size = System::Drawing::Size(155, 24);
 			this->clientNameText->TabIndex = 1;
-			// 
+			//
 			// clientEmailLabel
-			// 
+			//
 			this->clientEmailLabel->AutoSize = true;
 			this->clientEmailLabel->Location = System::Drawing::Point(6, 168);
 			this->clientEmailLabel->Name = L"clientEmailLabel";
 			this->clientEmailLabel->Size = System::Drawing::Size(96, 13);
 			this->clientEmailLabel->TabIndex = 4;
 			this->clientEmailLabel->Text = L"Correo electronico:";
-			// 
+			//
 			// clientPhoneLabel
-			// 
+			//
 			this->clientPhoneLabel->AutoSize = true;
 			this->clientPhoneLabel->Location = System::Drawing::Point(30, 137);
 			this->clientPhoneLabel->Name = L"clientPhoneLabel";
 			this->clientPhoneLabel->Size = System::Drawing::Size(72, 13);
 			this->clientPhoneLabel->TabIndex = 3;
-			this->clientPhoneLabel->Text = L"No. Telaofono:";
-			// 
+			this->clientPhoneLabel->Text = L"No. Telefono:";
+			//
 			// clientAddressLabel
-			// 
+			//
 			this->clientAddressLabel->AutoSize = true;
 			this->clientAddressLabel->Location = System::Drawing::Point(47, 107);
 			this->clientAddressLabel->Name = L"clientAddressLabel";
 			this->clientAddressLabel->Size = System::Drawing::Size(55, 13);
 			this->clientAddressLabel->TabIndex = 2;
 			this->clientAddressLabel->Text = L"Direccion:";
-			// 
+			//
 			// clientFullNameLabel
-			// 
+			//
 			this->clientFullNameLabel->AutoSize = true;
 			this->clientFullNameLabel->Location = System::Drawing::Point(9, 78);
 			this->clientFullNameLabel->Name = L"clientFullNameLabel";
 			this->clientFullNameLabel->Size = System::Drawing::Size(93, 13);
 			this->clientFullNameLabel->TabIndex = 0;
 			this->clientFullNameLabel->Text = L"Nombre completo:";
-			// 
-			// actionControlBox
-			// 
-			this->actionControlBox->Controls->Add(this->saveChangesButton);
-			this->actionControlBox->Controls->Add(this->modifyClientButton);
-			this->actionControlBox->Controls->Add(this->deleteClientButton);
-			this->actionControlBox->Controls->Add(this->addClientButton);
-			this->actionControlBox->Location = System::Drawing::Point(12, 298);
-			this->actionControlBox->Name = L"actionControlBox";
-			this->actionControlBox->Size = System::Drawing::Size(340, 62);
-			this->actionControlBox->TabIndex = 1;
-			this->actionControlBox->TabStop = false;
-			// 
-			// saveChangesButton
-			// 
-			this->saveChangesButton->Location = System::Drawing::Point(252, 17);
-			this->saveChangesButton->Name = L"saveChangesButton";
-			this->saveChangesButton->Size = System::Drawing::Size(75, 39);
-			this->saveChangesButton->TabIndex = 8;
-			this->saveChangesButton->Text = L"Guardar cambios";
-			this->saveChangesButton->UseVisualStyleBackColor = true;
-			this->saveChangesButton->Click += gcnew System::EventHandler(this, &Clients::saveChangesButton_Click);
-			// 
-			// modifyClientButton
-			// 
-			this->modifyClientButton->Location = System::Drawing::Point(90, 17);
-			this->modifyClientButton->Name = L"modifyClientButton";
-			this->modifyClientButton->Size = System::Drawing::Size(75, 39);
-			this->modifyClientButton->TabIndex = 6;
-			this->modifyClientButton->Text = L"Modificar Cliente";
-			this->modifyClientButton->UseVisualStyleBackColor = true;
-			this->modifyClientButton->Click += gcnew System::EventHandler(this, &Clients::modifyClientButton_Click);
-			// 
-			// deleteClientButton
-			// 
-			this->deleteClientButton->Location = System::Drawing::Point(171, 17);
-			this->deleteClientButton->Name = L"deleteClientButton";
-			this->deleteClientButton->Size = System::Drawing::Size(75, 39);
-			this->deleteClientButton->TabIndex = 7;
-			this->deleteClientButton->Text = L"Eliminar Cliente";
-			this->deleteClientButton->UseVisualStyleBackColor = true;
-			this->deleteClientButton->Click += gcnew System::EventHandler(this, &Clients::deleteClientButton_Click);
-			// 
-			// addClientButton
-			// 
-			this->addClientButton->Location = System::Drawing::Point(9, 17);
-			this->addClientButton->Name = L"addClientButton";
-			this->addClientButton->Size = System::Drawing::Size(75, 39);
-			this->addClientButton->TabIndex = 5;
-			this->addClientButton->Text = L"Agregar Cliente";
-			this->addClientButton->UseVisualStyleBackColor = true;
-			this->addClientButton->Click += gcnew System::EventHandler(this, &Clients::addClientButton_Click);
-			// 
-			// clientsDataGridView
-			// 
-			this->clientsDataGridView->AllowUserToDeleteRows = false;
-			this->clientsDataGridView->BackgroundColor = System::Drawing::SystemColors::ControlLight;
-			this->clientsDataGridView->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
-			this->clientsDataGridView->EditMode = System::Windows::Forms::DataGridViewEditMode::EditProgrammatically;
-			this->clientsDataGridView->Location = System::Drawing::Point(358, 50);
-			this->clientsDataGridView->Name = L"clientsDataGridView";
-			this->clientsDataGridView->ReadOnly = true;
-			this->clientsDataGridView->MultiSelect = false;
-			this->clientsDataGridView->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
-			this->clientsDataGridView->Size = System::Drawing::Size(616, 355);
-			this->clientsDataGridView->TabIndex = 2;
-			this->clientsDataGridView->SelectionChanged += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
-			this->clientsDataGridView->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &Clients::clientsDataGridView_CellClick);
-			this->clientsDataGridView->DoubleClick += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
-			// 
-			// saveReminderLabel
-			// 
-			this->saveReminderLabel->AutoSize = true;
-			this->saveReminderLabel->Font = (gcnew System::Drawing::Font(L"Montserrat Thin", 9.749999F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->saveReminderLabel->Location = System::Drawing::Point(12, 372);
-			this->saveReminderLabel->Name = L"saveReminderLabel";
-			this->saveReminderLabel->Size = System::Drawing::Size(286, 36);
-			this->saveReminderLabel->TabIndex = 101;
-			this->saveReminderLabel->Text = L"Recuerda siempre guardar tus cambios \r\npara que sean reflejados*";
-			// 
+			//
 			// selectClientButton
-			// 
+			//
 			this->selectClientButton->Location = System::Drawing::Point(207, 213);
 			this->selectClientButton->Name = L"selectClientButton";
 			this->selectClientButton->Size = System::Drawing::Size(127, 23);
@@ -312,31 +257,116 @@ namespace ProyectoFinal {
 			this->selectClientButton->Text = L"Seleccionar Cliente";
 			this->selectClientButton->UseVisualStyleBackColor = true;
 			this->selectClientButton->Click += gcnew System::EventHandler(this, &Clients::selectClientButton_Click);
-			// 
+			//
+			// rightPanel
+			//
+			this->rightPanel->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->clientsDataGridView->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->clientsDataGridView->AllowUserToDeleteRows = false;
+			this->clientsDataGridView->BackgroundColor = System::Drawing::SystemColors::ControlLight;
+			this->clientsDataGridView->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
+			this->clientsDataGridView->EditMode = System::Windows::Forms::DataGridViewEditMode::EditProgrammatically;
+			this->clientsDataGridView->ReadOnly = true;
+			this->clientsDataGridView->MultiSelect = false;
+			this->clientsDataGridView->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+			this->clientsDataGridView->TabIndex = 2;
+			this->clientsDataGridView->SelectionChanged += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
+			this->clientsDataGridView->CellClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &Clients::clientsDataGridView_CellClick);
+			this->clientsDataGridView->DoubleClick += gcnew System::EventHandler(this, &Clients::clientsDataGridView_SelectionChanged);
+			this->rightPanel->Controls->Add(this->clientsDataGridView);
+			//
+			// bottomPanel
+			//
+			this->bottomPanel->Dock = System::Windows::Forms::DockStyle::Bottom;
+			this->bottomPanel->Height = 96;
+			this->actionControlBox->Dock = System::Windows::Forms::DockStyle::Top;
+			this->actionControlBox->Height = 52;
+			this->actionControlBox->Text = L"Acciones";
+			this->actionControlBox->Controls->Add(this->saveChangesButton);
+			this->actionControlBox->Controls->Add(this->modifyClientButton);
+			this->actionControlBox->Controls->Add(this->deleteClientButton);
+			this->actionControlBox->Controls->Add(this->addClientButton);
+			this->actionControlBox->Controls->Add(this->clearButton);
+			//
+			// addClientButton
+			//
+			this->addClientButton->Location = System::Drawing::Point(10, 17);
+			this->addClientButton->Name = L"addClientButton";
+			this->addClientButton->Size = System::Drawing::Size(120, 32);
+			this->addClientButton->TabIndex = 5;
+			this->addClientButton->Text = L"Agregar Cliente";
+			this->addClientButton->UseVisualStyleBackColor = true;
+			this->addClientButton->Click += gcnew System::EventHandler(this, &Clients::addClientButton_Click);
+			//
+			// modifyClientButton
+			//
+			this->modifyClientButton->Location = System::Drawing::Point(140, 17);
+			this->modifyClientButton->Name = L"modifyClientButton";
+			this->modifyClientButton->Size = System::Drawing::Size(120, 32);
+			this->modifyClientButton->TabIndex = 6;
+			this->modifyClientButton->Text = L"Modificar Cliente";
+			this->modifyClientButton->UseVisualStyleBackColor = true;
+			this->modifyClientButton->Click += gcnew System::EventHandler(this, &Clients::modifyClientButton_Click);
+			//
+			// deleteClientButton
+			//
+			this->deleteClientButton->Location = System::Drawing::Point(270, 17);
+			this->deleteClientButton->Name = L"deleteClientButton";
+			this->deleteClientButton->Size = System::Drawing::Size(120, 32);
+			this->deleteClientButton->TabIndex = 7;
+			this->deleteClientButton->Text = L"Eliminar Cliente";
+			this->deleteClientButton->UseVisualStyleBackColor = true;
+			this->deleteClientButton->Click += gcnew System::EventHandler(this, &Clients::deleteClientButton_Click);
+			//
+			// saveChangesButton
+			//
+			this->saveChangesButton->Location = System::Drawing::Point(400, 17);
+			this->saveChangesButton->Name = L"saveChangesButton";
+			this->saveChangesButton->Size = System::Drawing::Size(120, 32);
+			this->saveChangesButton->TabIndex = 8;
+			this->saveChangesButton->Text = L"Guardar cambios";
+			this->saveChangesButton->UseVisualStyleBackColor = true;
+			this->saveChangesButton->Click += gcnew System::EventHandler(this, &Clients::saveChangesButton_Click);
+			//
+			// saveReminderLabel
+			//
+			this->saveReminderLabel->AutoSize = true;
+			this->saveReminderLabel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.749999F, System::Drawing::FontStyle::Bold));
+			this->saveReminderLabel->Location = System::Drawing::Point(12, 56);
+			this->saveReminderLabel->Name = L"saveReminderLabel";
+			this->saveReminderLabel->Size = System::Drawing::Size(286, 36);
+			this->saveReminderLabel->TabIndex = 101;
+			this->saveReminderLabel->Text = L"Recuerda siempre guardar tus cambios \r\npara que sean reflejados*";
+			this->bottomPanel->Controls->Add(this->actionControlBox);
+			this->bottomPanel->Controls->Add(this->saveReminderLabel);
+			//
 			// Clients
-			// 
+			//
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->AutoSize = true;
-			this->ClientSize = System::Drawing::Size(986, 418);
+			this->ClientSize = System::Drawing::Size(1024, 600);
 			this->ControlBox = false;
-			this->Controls->Add(this->saveReminderLabel);
-			this->Controls->Add(this->clientsDataGridView);
-			this->Controls->Add(this->actionControlBox);
-			this->Controls->Add(this->groupBox1);
+			this->Controls->Add(this->rightPanel);
+			this->Controls->Add(this->leftPanel);
+			this->Controls->Add(this->bottomPanel);
+			this->Controls->Add(this->topPanel);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->Name = L"Clients";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Modulo de clientes";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &Clients::Clients_Load);
+			this->topPanel->ResumeLayout(false);
+			this->topPanel->PerformLayout();
+			this->leftPanel->ResumeLayout(false);
+			this->rightPanel->ResumeLayout(false);
+			this->bottomPanel->ResumeLayout(false);
 			this->groupBox1->ResumeLayout(false);
 			this->groupBox1->PerformLayout();
 			this->actionControlBox->ResumeLayout(false);
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->clientsDataGridView))->EndInit();
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
 	
@@ -353,6 +383,13 @@ namespace ProyectoFinal {
 	//Funcion para cargar los datos del archivo CSV en el DataGridView cuando se inicialice la pantalla
 	private: Void Clients_Load(System::Object^ sender, System::EventArgs^ e) {
 		LoadCustomerData(filePath, clientsDataGridView);
+		this->Font = gcnew System::Drawing::Font(L"Segoe UI", 9);
+		clientsDataGridView->MultiSelect = false;
+		clientsDataGridView->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+		clientsDataGridView->AlternatingRowsDefaultCellStyle->BackColor = System::Drawing::SystemColors::ControlLight;
+		clientsDataGridView->ColumnHeadersDefaultCellStyle->Font = gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold);
+		clientsDataGridView->DefaultCellStyle->Font = gcnew System::Drawing::Font(L"Segoe UI", 9);
+		clientsDataGridView->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 	}
 
 	private: Void clientsDataGridView_SelectionChanged(System::Object^ sender, System::EventArgs^ e) {
@@ -390,13 +427,13 @@ namespace ProyectoFinal {
 			return;
 		}
 
-		// ValidaciaIn del formato de correo electronico
+		// Validacion del formato de correo electronico
 		if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
 			MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
 		}
 
-		// ValidaciaIn del numero de telefono para que sean exactamente 8 digitos
+		// Validacion del numero de telefono para que sean exactamente 8 digitos
 		if (!Regex::IsMatch(phone, "^\\d{8}$")) {
 			MessageBox::Show("El numero de telefono debe contener exactamente 8 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 			return;
@@ -427,19 +464,19 @@ namespace ProyectoFinal {
 			String^ phone = clientPhoneText->Text;
 			String^ email = clientEmailText->Text;
 
-			//Valifacion de campos vacios ya que todos son obligatorios para completar la informacion
+			//Validacion de campos vacios ya que todos son obligatorios para completar la informacion
 			if (name == "" || address == "" || phone == "" || email == "") {
 				MessageBox::Show("Por favor, llene todos los campos", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// ValidaciaIn del formato de correo electronico con expresiaIn regular
+			// Validacion del formato de correo electronico con expresion regular
 			if (!Regex::IsMatch(email, "^\\S+@\\S+\\.\\S+$")) {
 				MessageBox::Show("El formato del correo electronico no es valido. Debe ser de la forma 'usuario@dominio.com'.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;
 			}
 
-			// ValidaciaIn del numero de telefono para que sean exactamente 8 digitos con expresion regular
+			// Validacion del numero de telefono para que sean exactamente 8 digitos con expresion regular
 			if (!Regex::IsMatch(phone, "^\\d{8}$")) {
 				MessageBox::Show("El numero de telefono debe contener exactamente 8 digitos.", "Error", MessageBoxButtons::OK, MessageBoxIcon::Error);
 				return;

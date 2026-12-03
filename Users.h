@@ -69,6 +69,10 @@ namespace ProyectoFinal {
 	private: System::Windows::Forms::Button^ deleteUserButton;
 	private: System::Windows::Forms::Button^ addUserButton;
 	private: System::ComponentModel::Container ^components;
+	private: System::Windows::Forms::Panel^ topPanel;
+	private: System::Windows::Forms::Panel^ leftPanel;
+	private: System::Windows::Forms::Panel^ rightPanel;
+	private: System::Windows::Forms::Panel^ bottomPanel;
 	private: System::Windows::Forms::Label^ label2;
 
 	private: String^ filePath = "data\\Usuarios.csv";
@@ -83,6 +87,10 @@ namespace ProyectoFinal {
 		/// </summary>
 		void InitializeComponent(void)
 		{
+			this->topPanel = (gcnew System::Windows::Forms::Panel());
+			this->leftPanel = (gcnew System::Windows::Forms::Panel());
+			this->rightPanel = (gcnew System::Windows::Forms::Panel());
+			this->bottomPanel = (gcnew System::Windows::Forms::Panel());
 			this->userControlBox = (gcnew System::Windows::Forms::GroupBox());
 			this->clearButton = (gcnew System::Windows::Forms::Button());
 			this->userAddressText = (gcnew System::Windows::Forms::TextBox());
@@ -110,14 +118,37 @@ namespace ProyectoFinal {
 			this->deleteUserButton = (gcnew System::Windows::Forms::Button());
 			this->addUserButton = (gcnew System::Windows::Forms::Button());
 			this->label2 = (gcnew System::Windows::Forms::Label());
+			this->topPanel->SuspendLayout();
+			this->leftPanel->SuspendLayout();
+			this->rightPanel->SuspendLayout();
+			this->bottomPanel->SuspendLayout();
 			this->userControlBox->SuspendLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->usersDataGridView))->BeginInit();
 			this->actionControlBox->SuspendLayout();
 			this->SuspendLayout();
-			// 
-			// userControlBox
-			// 
-			this->userControlBox->Controls->Add(this->clearButton);
+			//
+			// topPanel
+			//
+			this->topPanel->Dock = System::Windows::Forms::DockStyle::Top;
+			this->topPanel->Height = 44;
+			System::Windows::Forms::Label^ usersTitleLabel = gcnew System::Windows::Forms::Label();
+			usersTitleLabel->Text = L"Control de usuarios";
+			usersTitleLabel->Font = (gcnew System::Drawing::Font(L"Segoe UI", 12, System::Drawing::FontStyle::Bold));
+			usersTitleLabel->AutoSize = true;
+			usersTitleLabel->Location = System::Drawing::Point(12, 10);
+			this->topPanel->Controls->Add(usersTitleLabel);
+			//
+			// leftPanel
+			//
+			this->leftPanel->Dock = System::Windows::Forms::DockStyle::Left;
+			this->leftPanel->Width = 340;
+			this->userControlBox->Dock = System::Windows::Forms::DockStyle::Top;
+			this->userControlBox->Height = 300;
+			this->userControlBox->Text = L"Control de usuarios";
+			this->leftPanel->Controls->Add(this->userControlBox);
+			//
+			// userControlBox contents
+			//
 			this->userControlBox->Controls->Add(this->userAddressText);
 			this->userControlBox->Controls->Add(this->userPhoneText);
 			this->userControlBox->Controls->Add(this->userEmailText);
@@ -136,282 +167,289 @@ namespace ProyectoFinal {
 			this->userControlBox->Controls->Add(this->clientPhoneLabel);
 			this->userControlBox->Controls->Add(this->clientAddressLabel);
 			this->userControlBox->Controls->Add(this->userPasswordLabel);
-			this->userControlBox->Location = System::Drawing::Point(12, 48);
-			this->userControlBox->Name = L"userControlBox";
-			this->userControlBox->Size = System::Drawing::Size(340, 288);
-			this->userControlBox->TabIndex = 99;
-			this->userControlBox->TabStop = false;
-			this->userControlBox->Text = L"Control de usuarios";
-			// 
+			//
 			// clearButton
-			// 
-			this->clearButton->Location = System::Drawing::Point(259, 12);
+			//
+			this->clearButton->Location = System::Drawing::Point(530, 17);
 			this->clearButton->Name = L"clearButton";
-			this->clearButton->Size = System::Drawing::Size(75, 23);
+			this->clearButton->Size = System::Drawing::Size(104, 32);
 			this->clearButton->TabIndex = 108;
 			this->clearButton->Text = L"Limpiar";
 			this->clearButton->UseVisualStyleBackColor = true;
 			this->clearButton->Click += gcnew System::EventHandler(this, &Users::clearButton_Click);
-			// 
+			//
 			// userAddressText
-			// 
+			//
 			this->userAddressText->Location = System::Drawing::Point(114, 254);
 			this->userAddressText->MaxLength = 50;
 			this->userAddressText->Name = L"userAddressText";
-			this->userAddressText->Size = System::Drawing::Size(155, 20);
+			this->userAddressText->Size = System::Drawing::Size(155, 24);
 			this->userAddressText->TabIndex = 9;
-			// 
+			//
 			// userPhoneText
-			// 
+			//
 			this->userPhoneText->Location = System::Drawing::Point(114, 200);
 			this->userPhoneText->MaxLength = 8;
 			this->userPhoneText->Name = L"userPhoneText";
-			this->userPhoneText->Size = System::Drawing::Size(155, 20);
+			this->userPhoneText->Size = System::Drawing::Size(155, 24);
 			this->userPhoneText->TabIndex = 7;
-			// 
+			//
 			// userEmailText
-			// 
+			//
 			this->userEmailText->Location = System::Drawing::Point(114, 228);
 			this->userEmailText->MaxLength = 50;
 			this->userEmailText->Name = L"userEmailText";
-			this->userEmailText->Size = System::Drawing::Size(155, 20);
+			this->userEmailText->Size = System::Drawing::Size(155, 24);
 			this->userEmailText->TabIndex = 8;
-			// 
+			//
 			// userDocumentText
-			// 
+			//
 			this->userDocumentText->Location = System::Drawing::Point(114, 174);
 			this->userDocumentText->MaxLength = 13;
 			this->userDocumentText->Name = L"userDocumentText";
-			this->userDocumentText->Size = System::Drawing::Size(155, 20);
+			this->userDocumentText->Size = System::Drawing::Size(155, 24);
 			this->userDocumentText->TabIndex = 6;
-			// 
+			//
 			// userAddressLabel
-			// 
+			//
 			this->userAddressLabel->AutoSize = true;
 			this->userAddressLabel->Location = System::Drawing::Point(50, 257);
 			this->userAddressLabel->Name = L"userAddressLabel";
 			this->userAddressLabel->Size = System::Drawing::Size(55, 13);
 			this->userAddressLabel->TabIndex = 8;
 			this->userAddressLabel->Text = L"Direccion:";
-			// 
+			//
 			// label1
-			// 
+			//
 			this->label1->AutoSize = true;
 			this->label1->Location = System::Drawing::Point(58, 203);
 			this->label1->Name = L"label1";
 			this->label1->Size = System::Drawing::Size(52, 13);
 			this->label1->TabIndex = 16;
 			this->label1->Text = L"Telefono:";
-			// 
+			//
 			// label3
-			// 
+			//
 			this->label3->AutoSize = true;
 			this->label3->Location = System::Drawing::Point(8, 228);
 			this->label3->Name = L"label3";
 			this->label3->Size = System::Drawing::Size(97, 13);
 			this->label3->TabIndex = 6;
 			this->label3->Text = L"Correo Electronico:";
-			// 
+			//
 			// userDocumentLabel
-			// 
+			//
 			this->userDocumentLabel->AutoSize = true;
 			this->userDocumentLabel->Location = System::Drawing::Point(20, 177);
 			this->userDocumentLabel->Name = L"userDocumentLabel";
 			this->userDocumentLabel->Size = System::Drawing::Size(85, 13);
 			this->userDocumentLabel->TabIndex = 14;
 			this->userDocumentLabel->Text = L"No. Documento:";
-			// 
+			//
 			// userTypeComboBox
-			// 
+			//
 			this->userTypeComboBox->Items->AddRange(gcnew cli::array< System::Object^  >(2) { L"Administrador", L"Operador" });
 			this->userTypeComboBox->Location = System::Drawing::Point(114, 93);
 			this->userTypeComboBox->Name = L"userTypeComboBox";
 			this->userTypeComboBox->Size = System::Drawing::Size(155, 21);
 			this->userTypeComboBox->TabIndex = 3;
-			// 
+			//
 			// usernameLabel
-			// 
+			//
 			this->usernameLabel->AutoSize = true;
 			this->usernameLabel->Location = System::Drawing::Point(6, 44);
 			this->usernameLabel->Name = L"usernameLabel";
 			this->usernameLabel->Size = System::Drawing::Size(99, 13);
 			this->usernameLabel->TabIndex = 11;
 			this->usernameLabel->Text = L"Nombre de usuario:";
-			// 
+			//
 			// userUsernameText
-			// 
+			//
 			this->userUsernameText->Location = System::Drawing::Point(114, 41);
 			this->userUsernameText->MaxLength = 20;
 			this->userUsernameText->Name = L"userUsernameText";
-			this->userUsernameText->Size = System::Drawing::Size(155, 20);
+			this->userUsernameText->Size = System::Drawing::Size(155, 24);
 			this->userUsernameText->TabIndex = 0;
-			// 
+			//
 			// userSurnameText
-			// 
+			//
 			this->userSurnameText->Location = System::Drawing::Point(114, 146);
 			this->userSurnameText->MaxLength = 20;
 			this->userSurnameText->Name = L"userSurnameText";
-			this->userSurnameText->Size = System::Drawing::Size(155, 20);
+			this->userSurnameText->Size = System::Drawing::Size(155, 24);
 			this->userSurnameText->TabIndex = 5;
-			// 
+			//
 			// userNameText
-			// 
+			//
 			this->userNameText->Location = System::Drawing::Point(114, 120);
 			this->userNameText->MaxLength = 20;
 			this->userNameText->Name = L"userNameText";
-			this->userNameText->Size = System::Drawing::Size(155, 20);
+			this->userNameText->Size = System::Drawing::Size(155, 24);
 			this->userNameText->TabIndex = 4;
-			// 
+			//
 			// userPasswordText
-			// 
+			//
 			this->userPasswordText->Location = System::Drawing::Point(114, 67);
 			this->userPasswordText->MaxLength = 20;
 			this->userPasswordText->Name = L"userPasswordText";
-			this->userPasswordText->Size = System::Drawing::Size(155, 20);
+			this->userPasswordText->Size = System::Drawing::Size(155, 24);
 			this->userPasswordText->TabIndex = 1;
-			// 
+			//
 			// clientEmailLabel
-			// 
+			//
 			this->clientEmailLabel->AutoSize = true;
 			this->clientEmailLabel->Location = System::Drawing::Point(58, 149);
 			this->clientEmailLabel->Name = L"clientEmailLabel";
 			this->clientEmailLabel->Size = System::Drawing::Size(47, 13);
 			this->clientEmailLabel->TabIndex = 4;
 			this->clientEmailLabel->Text = L"Apellido:";
-			// 
+			//
 			// clientPhoneLabel
-			// 
+			//
 			this->clientPhoneLabel->AutoSize = true;
 			this->clientPhoneLabel->Location = System::Drawing::Point(58, 123);
 			this->clientPhoneLabel->Name = L"clientPhoneLabel";
 			this->clientPhoneLabel->Size = System::Drawing::Size(47, 13);
 			this->clientPhoneLabel->TabIndex = 3;
 			this->clientPhoneLabel->Text = L"Nombre:";
-			// 
+			//
 			// clientAddressLabel
-			// 
+			//
 			this->clientAddressLabel->AutoSize = true;
 			this->clientAddressLabel->Location = System::Drawing::Point(22, 96);
 			this->clientAddressLabel->Name = L"clientAddressLabel";
 			this->clientAddressLabel->Size = System::Drawing::Size(83, 13);
 			this->clientAddressLabel->TabIndex = 2;
 			this->clientAddressLabel->Text = L"Tipo de usuario:";
-			// 
+			//
 			// userPasswordLabel
-			// 
+			//
 			this->userPasswordLabel->AutoSize = true;
 			this->userPasswordLabel->Location = System::Drawing::Point(41, 70);
 			this->userPasswordLabel->Name = L"userPasswordLabel";
 			this->userPasswordLabel->Size = System::Drawing::Size(64, 13);
 			this->userPasswordLabel->TabIndex = 0;
 			this->userPasswordLabel->Text = L"Contrasena:";
-			// 
-			// usersDataGridView
-			// 
+			//
+			// rightPanel
+			//
+			this->rightPanel->Dock = System::Windows::Forms::DockStyle::Fill;
+			this->usersDataGridView->Dock = System::Windows::Forms::DockStyle::Fill;
 			this->usersDataGridView->AllowUserToDeleteRows = false;
 			this->usersDataGridView->BackgroundColor = System::Drawing::SystemColors::ControlLight;
 			this->usersDataGridView->ColumnHeadersHeightSizeMode = System::Windows::Forms::DataGridViewColumnHeadersHeightSizeMode::AutoSize;
 			this->usersDataGridView->EditMode = System::Windows::Forms::DataGridViewEditMode::EditProgrammatically;
-			this->usersDataGridView->Location = System::Drawing::Point(389, 49);
-			this->usersDataGridView->Name = L"usersDataGridView";
 			this->usersDataGridView->ReadOnly = true;
-			this->usersDataGridView->Size = System::Drawing::Size(943, 355);
 			this->usersDataGridView->TabIndex = 99;
 			this->usersDataGridView->CellContentClick += gcnew System::Windows::Forms::DataGridViewCellEventHandler(this, &Users::usersDataGridView_CellClick);
 			this->usersDataGridView->SelectionChanged += gcnew System::EventHandler(this, &Users::usersDataGridView_SelectionChanged);
-			// 
-			// actionControlBox
-			// 
+			this->rightPanel->Controls->Add(this->usersDataGridView);
+			//
+			// bottomPanel
+			//
+			this->bottomPanel->Dock = System::Windows::Forms::DockStyle::Bottom;
+			this->bottomPanel->Height = 96;
+			this->actionControlBox->Dock = System::Windows::Forms::DockStyle::Top;
+			this->actionControlBox->Height = 52;
+			this->actionControlBox->Text = L"Acciones";
 			this->actionControlBox->Controls->Add(this->saveChangesButton);
 			this->actionControlBox->Controls->Add(this->modifyUserButton);
 			this->actionControlBox->Controls->Add(this->deleteUserButton);
 			this->actionControlBox->Controls->Add(this->addUserButton);
-			this->actionControlBox->Location = System::Drawing::Point(12, 342);
-			this->actionControlBox->Name = L"actionControlBox";
-			this->actionControlBox->Size = System::Drawing::Size(340, 62);
-			this->actionControlBox->TabIndex = 99;
-			this->actionControlBox->TabStop = false;
-			// 
-			// saveChangesButton
-			// 
-			this->saveChangesButton->Location = System::Drawing::Point(252, 17);
-			this->saveChangesButton->Name = L"saveChangesButton";
-			this->saveChangesButton->Size = System::Drawing::Size(75, 39);
-			this->saveChangesButton->TabIndex = 13;
-			this->saveChangesButton->Text = L"Guardar cambios";
-			this->saveChangesButton->UseVisualStyleBackColor = true;
-			this->saveChangesButton->Click += gcnew System::EventHandler(this, &Users::saveChangesButton_Click);
-			// 
-			// modifyUserButton
-			// 
-			this->modifyUserButton->Location = System::Drawing::Point(90, 17);
-			this->modifyUserButton->Name = L"modifyUserButton";
-			this->modifyUserButton->Size = System::Drawing::Size(75, 39);
-			this->modifyUserButton->TabIndex = 11;
-			this->modifyUserButton->Text = L"Modificar Usuario";
-			this->modifyUserButton->UseVisualStyleBackColor = true;
-			this->modifyUserButton->Click += gcnew System::EventHandler(this, &Users::modifyUserButton_Click);
-			// 
-			// deleteUserButton
-			// 
-			this->deleteUserButton->Location = System::Drawing::Point(171, 17);
-			this->deleteUserButton->Name = L"deleteUserButton";
-			this->deleteUserButton->Size = System::Drawing::Size(75, 39);
-			this->deleteUserButton->TabIndex = 12;
-			this->deleteUserButton->Text = L"Eliminar Cliente";
-			this->deleteUserButton->UseVisualStyleBackColor = true;
-			this->deleteUserButton->Click += gcnew System::EventHandler(this, &Users::deleteUserButton_Click);
-			// 
+			this->actionControlBox->Controls->Add(this->clearButton);
+			//
 			// addUserButton
-			// 
-			this->addUserButton->Location = System::Drawing::Point(9, 17);
+			//
+			this->addUserButton->Location = System::Drawing::Point(10, 17);
 			this->addUserButton->Name = L"addUserButton";
-			this->addUserButton->Size = System::Drawing::Size(75, 39);
+			this->addUserButton->Size = System::Drawing::Size(120, 32);
 			this->addUserButton->TabIndex = 10;
 			this->addUserButton->Text = L"Agregar Usuario";
 			this->addUserButton->UseVisualStyleBackColor = true;
 			this->addUserButton->Click += gcnew System::EventHandler(this, &Users::addUserButton_Click);
-			// 
-			// label2
-			// 
+			//
+			// modifyUserButton
+			//
+			this->modifyUserButton->Location = System::Drawing::Point(140, 17);
+			this->modifyUserButton->Name = L"modifyUserButton";
+			this->modifyUserButton->Size = System::Drawing::Size(120, 32);
+			this->modifyUserButton->TabIndex = 11;
+			this->modifyUserButton->Text = L"Modificar Usuario";
+			this->modifyUserButton->UseVisualStyleBackColor = true;
+			this->modifyUserButton->Click += gcnew System::EventHandler(this, &Users::modifyUserButton_Click);
+			//
+			// deleteUserButton
+			//
+			this->deleteUserButton->Location = System::Drawing::Point(270, 17);
+			this->deleteUserButton->Name = L"deleteUserButton";
+			this->deleteUserButton->Size = System::Drawing::Size(120, 32);
+			this->deleteUserButton->TabIndex = 12;
+			this->deleteUserButton->Text = L"Eliminar Usuario";
+			this->deleteUserButton->UseVisualStyleBackColor = true;
+			this->deleteUserButton->Click += gcnew System::EventHandler(this, &Users::deleteUserButton_Click);
+			//
+			// saveChangesButton
+			//
+			this->saveChangesButton->Location = System::Drawing::Point(400, 17);
+			this->saveChangesButton->Name = L"saveChangesButton";
+			this->saveChangesButton->Size = System::Drawing::Size(120, 32);
+			this->saveChangesButton->TabIndex = 13;
+			this->saveChangesButton->Text = L"Guardar cambios";
+			this->saveChangesButton->UseVisualStyleBackColor = true;
+			this->saveChangesButton->Click += gcnew System::EventHandler(this, &Users::saveChangesButton_Click);
+			//
+			// label2 reminder
+			//
 			this->label2->AutoSize = true;
-			this->label2->Font = (gcnew System::Drawing::Font(L"Montserrat Thin", 9.749999F, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-				static_cast<System::Byte>(0)));
-			this->label2->Location = System::Drawing::Point(18, 416);
+			this->label2->Font = (gcnew System::Drawing::Font(L"Segoe UI", 9.749999F, System::Drawing::FontStyle::Bold));
+			this->label2->Location = System::Drawing::Point(12, 56);
 			this->label2->Name = L"label2";
 			this->label2->Size = System::Drawing::Size(286, 36);
 			this->label2->TabIndex = 102;
 			this->label2->Text = L"Recuerda siempre guardar tus cambios \r\npara que sean reflejados*";
-			// 
+			this->bottomPanel->Controls->Add(this->actionControlBox);
+			this->bottomPanel->Controls->Add(this->label2);
+			//
 			// Users
-			// 
+			//
 			this->AutoScaleDimensions = System::Drawing::SizeF(6, 13);
 			this->AutoScaleMode = System::Windows::Forms::AutoScaleMode::Font;
-			this->ClientSize = System::Drawing::Size(1345, 555);
+			this->ClientSize = System::Drawing::Size(1024, 600);
 			this->ControlBox = false;
-			this->Controls->Add(this->label2);
-			this->Controls->Add(this->actionControlBox);
-			this->Controls->Add(this->usersDataGridView);
-			this->Controls->Add(this->userControlBox);
+			this->Controls->Add(this->rightPanel);
+			this->Controls->Add(this->leftPanel);
+			this->Controls->Add(this->bottomPanel);
+			this->Controls->Add(this->topPanel);
 			this->FormBorderStyle = System::Windows::Forms::FormBorderStyle::None;
 			this->Name = L"Users";
 			this->StartPosition = System::Windows::Forms::FormStartPosition::CenterParent;
 			this->Text = L"Control de usuarios";
 			this->WindowState = System::Windows::Forms::FormWindowState::Maximized;
 			this->Load += gcnew System::EventHandler(this, &Users::Users_Load);
+			this->topPanel->ResumeLayout(false);
+			this->topPanel->PerformLayout();
+			this->leftPanel->ResumeLayout(false);
+			this->rightPanel->ResumeLayout(false);
+			this->bottomPanel->ResumeLayout(false);
 			this->userControlBox->ResumeLayout(false);
 			this->userControlBox->PerformLayout();
 			(cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->usersDataGridView))->EndInit();
 			this->actionControlBox->ResumeLayout(false);
 			this->ResumeLayout(false);
 			this->PerformLayout();
-
 		}
 #pragma endregion
 	
 	private: Void Users_Load(Object^ sender, EventArgs^ e) {
 		LoadUsersData(filePath, usersDataGridView);
 		userTypeComboBox->SelectedIndex = 1;
+		this->Font = gcnew System::Drawing::Font(L"Segoe UI", 9);
+		usersDataGridView->MultiSelect = false;
+		usersDataGridView->SelectionMode = System::Windows::Forms::DataGridViewSelectionMode::FullRowSelect;
+		usersDataGridView->AlternatingRowsDefaultCellStyle->BackColor = System::Drawing::SystemColors::ControlLight;
+		usersDataGridView->ColumnHeadersDefaultCellStyle->Font = gcnew System::Drawing::Font(L"Segoe UI", 9, System::Drawing::FontStyle::Bold);
+		usersDataGridView->DefaultCellStyle->Font = gcnew System::Drawing::Font(L"Segoe UI", 9);
+		usersDataGridView->AutoSizeColumnsMode = System::Windows::Forms::DataGridViewAutoSizeColumnsMode::Fill;
 	}
 
 	private: System::Void usersDataGridView_SelectionChanged(System::Object^ sender, System::EventArgs^ e) {
@@ -433,7 +471,7 @@ namespace ProyectoFinal {
 					// Obtener el tipo de usuario de la fila seleccionada
 					String^ userType = selectedRow->Cells[2]->Value->ToString();
 
-					// Convertir el tipo de usuario a maymayuscula inicial si es necesario
+					// Convertir el tipo de usuario a mayuscula inicial si es necesario
 					userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
 					// Buscar el indice del tipo de usuario en el ComboBox
@@ -468,7 +506,7 @@ namespace ProyectoFinal {
 			String^ email = safe_cast<String^>(selectedRow->Cells[7]->Value);
 			String^ address = safe_cast<String^>(selectedRow->Cells[8]->Value);
 
-			// Convertir el tipo de usuario a maymayuscula inicial si es necesario
+			// Convertir el tipo de usuario a mayuscula inicial si es necesario
 			userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
 			// Verificar si el tipo de usuario existe en el ComboBox y establecerlo si es asi
@@ -589,7 +627,7 @@ namespace ProyectoFinal {
 			selectedRow->Cells[7]->Value = email;
 			selectedRow->Cells[8]->Value = address;
 
-			// Convertir el tipo de usuario a maymayuscula inicial si es necesario
+			// Convertir el tipo de usuario a mayuscula inicial si es necesario
 			userType = CultureInfo::CurrentCulture->TextInfo->ToTitleCase(userType->ToLower());
 
 			// Actualizar el valor del tipo de usuario en la fila seleccionada
