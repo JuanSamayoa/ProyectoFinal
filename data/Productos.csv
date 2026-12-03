@@ -1,3 +1,3 @@
 CodigoProducto,Nombre,Categoria,Marca,Descripcion,PrecioUnitario,CantidadStock
-P001,Arroz 1kg,Granos,La Cosecha,Arroz blanco,12.50,39
-P002,Leche 1L,Lacteos,Vaquita,Leche entera,8.75,25
+P001,"Arroz 1kg","Alimentos frescos","La Cosecha","Arroz blanco",12.50,10
+P002,"Leche 1L","Lacteos","Vaquita","Leche entera",8.75,23

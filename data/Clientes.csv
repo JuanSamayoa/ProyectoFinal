@@ -1,3 +1,4 @@
-CodigoCliente,Nombre,Direccion,Telefono,CorreoElectronico
-1,Carlos Perez,Zona 1,55550001,cliente1@mock.com
-2,Ana Lopez,Zona 10,55550002,cliente2@mock.com
+CodigoCliente,"Nombre","Direccion",Telefono,CorreoElectronico
+1,"Carlos Perez","Zona 1",55550001,cliente1@mock.com
+2,"Ana Lopez","Zona 10",55550002,cliente2@mock.com
+3,"Juan Samayoa","9 calle 8.72",50342834,juan@gmail.com

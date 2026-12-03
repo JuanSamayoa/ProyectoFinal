@@ -1,2 +1,3 @@
 CodigoPago,CodigoCompra,MetodoPago,MontoTotal,NombreCliente
 1,1,Efectivo,11.50,"Ana Lopez"
+2,2,Billetera digital,19.60,"Juan Samayoa"
